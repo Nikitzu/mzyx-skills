@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: The pre-merge gate - one inline review of the change, evidence for every spec requirement, then GO or NO-GO and archive
 ---
 
