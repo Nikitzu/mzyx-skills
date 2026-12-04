@@ -1,6 +1,6 @@
 # Visual Companion Guide
 
-Browser-based visual brainstorming companion for showing mockups, diagrams, and options.
+Browser-based companion for showing mockups, diagrams, and options while a design is discussed. Paths such as `scripts/start-server.sh` are relative to this skill's directory.
 
 ## When to Use
 

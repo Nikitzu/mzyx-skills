@@ -105,6 +105,7 @@ Skills also auto-trigger on natural language as in the original repos — e.g. s
 | ------------------------------ | ------------------------------------------- | ------------- |
 | Session start                  | `using-skills`                              | superpowers   |
 | Explore intent                 | `brainstorming`                             | superpowers   |
+| Show mockups or diagrams       | `visual-companion`                          | superpowers   |
 | Spec (multi-file, ambiguous)   | `spec-driven-development`                   | agent-skills  |
 | Plan (clear-enough)            | `writing-plans`                             | superpowers   |
 | Implement (this session)       | `subagent-driven-development`               | superpowers   |
