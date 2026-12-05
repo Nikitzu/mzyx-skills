@@ -8,12 +8,12 @@ when_to_use: "show me, mock it up, let me see it, which layout, compare these de
 
 A local page the user opens in a browser. You write HTML into a watched folder, the newest file is shown, and the user's clicks come back as events. It is a tool, not a mode: once it is running, decide per question whether the browser or the terminal fits.
 
-## Consent: ask once per session
+## On by default
 
-- **Already accepted in this session** (including anything a compaction summary records): do not offer again. Start the server, or reuse the running one, and show the screen.
-- **Declined in this session:** do not offer again unless the user asks for visuals.
-- **Not asked yet:** offer once, as its own message with nothing else in it, and wait for the answer:
-  > "Some of what we're working on might be easier to explain if I can show it to you in a web browser. I can put together mockups, diagrams, comparisons, and other visuals as we go. This feature is still new and can be token-intensive. Want to try it? (Requires opening a local URL)"
+The user has turned this on, so never ask permission to use it.
+
+- **A visual question comes up:** start the server, or reuse the running one, show the screen and give the URL.
+- **The user says no to visuals in this session:** stop using it until they ask for it again.
 
 ## Browser or terminal
 
@@ -32,7 +32,7 @@ Read `guide.md` in this skill's directory before the first screen. It covers sta
 
 | Mistake | Fix |
 |---|---|
-| Re-offering after the user already said yes | Check the session for an earlier yes and just start it |
+| Asking permission before showing a visual | It is on by default: start it and show the screen |
 | Sending every question to the browser | Use it only where seeing beats reading |
 | Reusing a file name | Write a new file per screen; the newest is shown |
 | Forgetting the URL | Repeat the URL every time a new screen is up |

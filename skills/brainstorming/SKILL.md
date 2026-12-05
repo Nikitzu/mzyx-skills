@@ -22,7 +22,7 @@ Every project goes through this process. A todo list, a single-function utility,
 You MUST create a task for each of these items and complete them in order:
 
 1. **Explore project context** — check files, docs, recent commits
-2. **Offer visual companion** (if visual questions are coming and the user has not already accepted it in this session): this is its own message, not combined with a clarifying question. See the Visual Companion section below.
+2. **Show visual questions in the browser:** when a question is clearer seen than read, load `mzyx-skills:visual-companion` and show it. Never ask permission first. See the Visual Companion section below.
 3. **Ask clarifying questions** — one at a time, understand purpose/constraints/success criteria
 4. **Propose 2-3 approaches** — with trade-offs and your recommendation
 5. **Present design** — in sections scaled to their complexity, get user approval after each section
@@ -33,18 +33,13 @@ You MUST create a task for each of these items and complete them in order:
 ```dot
 digraph brainstorming {
     "Explore project context" [shape=box];
-    "Visual questions ahead\nand not yet accepted?" [shape=diamond];
-    "Offer Visual Companion\n(own message, no other content)" [shape=box];
     "Ask clarifying questions" [shape=box];
     "Propose 2-3 approaches" [shape=box];
     "Present design sections" [shape=box];
     "User approves design?" [shape=diamond];
     "Invoke /spec skill" [shape=doublecircle];
 
-    "Explore project context" -> "Visual questions ahead\nand not yet accepted?";
-    "Visual questions ahead\nand not yet accepted?" -> "Offer Visual Companion\n(own message, no other content)" [label="yes"];
-    "Visual questions ahead\nand not yet accepted?" -> "Ask clarifying questions" [label="no"];
-    "Offer Visual Companion\n(own message, no other content)" -> "Ask clarifying questions";
+    "Explore project context" -> "Ask clarifying questions";
     "Ask clarifying questions" -> "Propose 2-3 approaches";
     "Propose 2-3 approaches" -> "Present design sections";
     "Present design sections" -> "User approves design?";
@@ -119,7 +114,4 @@ document, do not self-review a spec, do not invoke `writing-plans`.
 
 ## Visual Companion
 
-For mockups, diagrams and visual comparisons, use `mzyx-skills:visual-companion`. It owns consent, the browser-or-terminal test per question, and running the server.
-
-- **Already accepted in this session:** do not offer again. Load the skill and show the screen.
-- **Not asked yet and visual questions are coming:** offer it once, as its own message with nothing else in it (the skill has the wording), and wait for the answer.
+For mockups, diagrams and visual comparisons, use `mzyx-skills:visual-companion`. It owns the browser-or-terminal test per question and running the server. It is on by default: when a question is visual, load the skill and show the screen. Never ask permission first.
