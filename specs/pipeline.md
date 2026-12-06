@@ -159,3 +159,15 @@ WHEN `archive.mjs` archives `specs/changes/<name>.md` THE SYSTEM SHALL move it a
 
 ### Change folders still work
 IF a change is a 0.8 folder `specs/changes/<name>/change.md`, THEN THE SYSTEM SHALL validate it against the same living spec and archive it as a folder.
+
+### NO-GO appends gaps
+WHEN `/ship` issues NO-GO on a change with a tasks file THE SYSTEM SHALL append each blocker as a new unticked task, with `Covers`, `Acceptance`, `Verify` and `Files`, under a `## Gaps from /ship <date>` heading at the end of `specs/changes/<name>.tasks.md`, and point to `/build`.
+
+### Gaps never rewrite intent
+WHEN `/ship` appends gaps THE SYSTEM SHALL NOT edit the change file, the living spec, or any existing task.
+
+### plumb verdict in ship
+WHERE the repository has `.plumb/rules.yaml` and `plumb` is installed THE SYSTEM SHALL run `plumb runner` and `plumb check` before deciding, and SHALL issue NO-GO while `plumb check` reports anything that needs a person.
+
+### No agent approval
+THE SYSTEM SHALL NOT run `plumb approve` or write any approval on the user's behalf during `/ship`.

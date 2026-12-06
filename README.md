@@ -58,7 +58,7 @@ specs/
 - `/spec` writes the delta with named EARS requirements and runs `validate.mjs` before asking for approval.
 - `/plan` writes `<name>.tasks.md`: checkbox tasks naming the requirements they cover, with an exact Verify command each.
 - `/build` resumes at the first unticked task and ticks each one after it is verified and committed.
-- `/ship` maps every changed requirement to evidence (none means NO-GO), then `archive.mjs` folds the delta into `specs/<area>.md` in the same pull request.
+- `/ship` maps every changed requirement to evidence (none means NO-GO), then `archive.mjs` folds the delta into `specs/<area>.md` in the same pull request. On NO-GO it appends each blocker as a new task to the change's tasks file, never rewriting the spec, so `/build` picks up where it stopped. In a repository reviewed with plumb, plumb's `check` must be clear before GO, and `/ship` never approves.
 
 The two scripts are plain Node with no dependencies, in `skills/spec-driven-development/scripts/`; run their tests with `node --test skills/spec-driven-development/scripts/*.test.mjs`.
 
@@ -68,7 +68,7 @@ The two scripts are plain Node with no dependencies, in `skills/spec-driven-deve
 | `/spec` | `mzyx-skills:brainstorming` (if fuzzy) → `mzyx-skills:spec-driven-development` | sp + as |
 | `/plan` | `mzyx-skills:writing-plans` (writes `specs/changes/<name>.tasks.md`) | sp |
 | `/build` | **Asks which mode first**, unless it was already chosen: parallel teammates / separate session / inline solo. Resumes at the first unticked task. Each mode pairs `mzyx-skills:test-driven-development` + `mzyx-skills:verification-before-completion` per task; the parallel mode layers `mzyx-skills:using-teams` on top. | sp + as |
-| `/ship` | The pre-merge gate, inline with no subagents: one review of the diff (correctness, security, tests, docs) → `mzyx-skills:verification-before-completion` → spec coverage (evidence per changed requirement) → GO / NO-GO + rollback → archive the change | inline + sp |
+| `/ship` | The pre-merge gate, inline with no subagents: one review of the diff (correctness, security, tests, docs) → `mzyx-skills:verification-before-completion` → plumb check when the repo uses plumb → spec coverage (evidence per changed requirement) → GO / NO-GO + rollback → archive the change, or append the gaps as tasks | inline + sp |
 
 Review, TDD, and simplification flow through skill auto-trigger on natural language ("review my changes", "write a failing test", "simplify this") — no wrapper commands needed.
 

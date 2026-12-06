@@ -22,6 +22,12 @@ Go through the diff once with these questions, and write down every finding with
 
 Invoke `mzyx-skills:verification-before-completion`: run the tests, build and lint on this branch and read their output. A green CI badge is not enough.
 
+## Step 3b: plumb's verdict, when the repository uses plumb
+
+If the repository has `.plumb/rules.yaml` and `plumb` is installed, run `plumb runner` once, then `plumb check`. `plumb check` exits 0 only when nothing needs a person. Otherwise every item it reports is a blocker, quoted as plumb gives it, and the verdict is NO-GO.
+
+Never run `plumb approve` and never write an approval for the user. Approving is the person's step, from their own terminal. Without `.plumb/rules.yaml` or without `plumb`, skip this step and say so in one line.
+
 ## Step 4: Evidence for the spec
 
 If there is a change file, give every requirement in its `## Added` and `## Modified` sections one row:
@@ -38,7 +44,7 @@ Evidence must come from this branch, after the last change. "The code looks righ
 ## Ship Decision: GO | NO-GO
 
 ### Blockers (must fix before merge)
-- [Critical finding + file:line, or a requirement without evidence]
+- [Critical finding + file:line, a requirement without evidence, or an item plumb check reports]
 
 ### Recommended fixes
 - [Important finding + file:line]
@@ -52,6 +58,12 @@ Evidence must come from this branch, after the last change. "The code looks righ
 ```
 
 A Critical finding means NO-GO unless the user explicitly accepts the risk. The rollback plan is required for GO.
+
+## Step 5b: On NO-GO, append the gaps
+
+When the verdict is NO-GO and the change has a tasks file (`specs/changes/<name>.tasks.md`), append one new unticked task per blocker at the end of that file, under `## Gaps from /ship <YYYY-MM-DD>`, in the usual task shape: `Covers`, `Acceptance`, `Verify` (an exact command) and `Files`. Then point to `/build`, which resumes at the first unticked task.
+
+Append only. Do not edit the change file, the living spec, or any existing task, even when the code looks like a better answer than the spec: that is a decision for the user, made through `/spec`. Without a tasks file, list the blockers in the decision and stop.
 
 ## Step 6: Archive after GO
 
