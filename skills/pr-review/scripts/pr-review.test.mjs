@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseConfig, ConfigError, DEFAULT_CONFIG, filterDiff, fileStats, mergeSearches, skipReason, reviewSkipReason, overlappingPrs } from './pr-review.mjs';
+import { parseConfig, ConfigError, DEFAULT_CONFIG, filterDiff, fileStats, mergeSearches, skipReason, reviewSkipReason, overlappingPrs, pendingLine } from './pr-review.mjs';
 
 const fieldOf = (text) => {
   try { parseConfig(text); } catch (error) { assert.ok(error instanceof ConfigError); return error.field; }
@@ -195,4 +195,19 @@ test('lists other open PRs that touch the same files, with the shared paths', ()
   const target = pr(406, 'src/select/Select.tsx', 'src/select/useSelect.ts');
   const found = overlappingPrs(target, [target, pr(403, 'src/select/Select.tsx', 'src/select/useSelect.ts', 'README.md'), pr(410, 'src/button/Button.tsx')]);
   assert.deepEqual(found, [{ number: 403, title: 'pr 403', author: 'ada', shared: ['src/select/Select.tsx', 'src/select/useSelect.ts'] }]);
+});
+
+test('reports a PR whose review state cannot be read and keeps going', () => {
+  const pr = (number) => ({ url: `https://github.com/acme/web/pull/${number}`, repo: 'acme/web', number });
+  const readState = (p) => {
+    if (p.number === 2) throw Object.assign(new Error('gh failed'), { stderr: 'HTTP 404: Not Found\nmore' });
+    return { headRefOid: `sha${p.number}`, reviewThreads: { nodes: [] }, reviews: { nodes: [] } };
+  };
+  const lines = [1, 2, 3].map((n) => pendingLine(pr(n), readState, cfg(), 'me'));
+  assert.deepEqual(lines, ['https://github.com/acme/web/pull/1 sha1', 'https://github.com/acme/web/pull/2 error: HTTP 404: Not Found', 'https://github.com/acme/web/pull/3 sha3']);
+});
+
+test('returns null for a PR skipped by review state', () => {
+  const readState = () => ({ headRefOid: 'x', reviewThreads: { nodes: [] }, reviews: { nodes: [{ author: { login: 'me' }, state: 'APPROVED' }] } });
+  assert.equal(pendingLine({ url: 'u', repo: 'acme/web', number: 1 }, readState, cfg(), 'me'), null);
 });

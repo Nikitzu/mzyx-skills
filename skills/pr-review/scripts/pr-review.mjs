@@ -94,6 +94,15 @@ export function reviewSkipReason(state, config, me) {
   return null;
 }
 
+export function pendingLine(pr, readState, config, me) {
+  try {
+    const state = readState(pr);
+    return reviewSkipReason(state, config, me) === null ? `${pr.url} ${state.headRefOid}` : null;
+  } catch (error) {
+    return `${pr.url} error: ${String(error.stderr || error.message).trim().split('\n')[0]}`;
+  }
+}
+
 export function overlappingPrs(target, others) {
   const targetPaths = new Set(target.files.map((file) => file.path));
   return others
@@ -190,12 +199,8 @@ function pending() {
   const config = loadConfig();
   const me = gh(['api', 'user', '--jq', '.login']).trim();
   for (const pr of searchPrs(config)) {
-    try {
-      const state = reviewState(pr);
-      if (reviewSkipReason(state, config, me) === null) console.log(`${pr.url} ${state.headRefOid}`);
-    } catch (error) {
-      console.log(`${pr.url} error: ${String(error.stderr || error.message).trim().split('\n')[0]}`);
-    }
+    const line = pendingLine(pr, reviewState, config, me);
+    if (line) console.log(line);
   }
 }
 
