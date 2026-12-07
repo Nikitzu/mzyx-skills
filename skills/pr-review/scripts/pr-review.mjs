@@ -111,6 +111,14 @@ export function overlappingPrs(target, others) {
     .filter((pr) => pr.shared.length > 0);
 }
 
+export const GH_TIMEOUT_MS = 60000;
+
+export function ghErrorMessage(error, args) {
+  const command = `gh ${args.join(' ')}`;
+  if (error.code === 'ETIMEDOUT') return `${command} timed out after ${GH_TIMEOUT_MS / 1000}s`;
+  return `${command} failed: ${String(error.stderr || error.message).trim().split('\n')[0]}`;
+}
+
 export const SKIPPED_PATH = /(^|\/)(pnpm-lock\.yaml|package-lock\.json|yarn\.lock|bun\.lockb?|docs\.lock\.json)$|(^|\/)(generated|__snapshots__|dist)\/|\.snap$|\.contract\.json$|\.min\.(js|css)$/;
 
 export function filterDiff(raw, onlyRegex) {
@@ -165,7 +173,11 @@ function fail(message) {
 }
 
 function gh(args) {
-  return execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    return execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], timeout: GH_TIMEOUT_MS });
+  } catch (error) {
+    throw new Error(ghErrorMessage(error, args));
+  }
 }
 
 const SEARCH_FLAG = { 'review-requested': '--review-requested=@me', assigned: '--assignee=@me' };
@@ -218,12 +230,12 @@ function prDiff(repo, number) {
 
 function checkGh() {
   try {
-    execFileSync('gh', ['--version'], { stdio: 'ignore' });
+    execFileSync('gh', ['--version'], { stdio: 'ignore', timeout: GH_TIMEOUT_MS });
   } catch {
     fail('Install the GitHub CLI: https://cli.github.com');
   }
   try {
-    execFileSync('gh', ['auth', 'status'], { stdio: 'ignore' });
+    execFileSync('gh', ['auth', 'status'], { stdio: 'ignore', timeout: GH_TIMEOUT_MS });
   } catch {
     fail('Run: gh auth login');
   }
@@ -260,7 +272,11 @@ function main([command, ...args]) {
   };
   if (!commands[command]) fail(USAGE);
   checkGh();
-  commands[command](args);
+  try {
+    commands[command](args);
+  } catch (error) {
+    fail(error.message);
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv.slice(2));

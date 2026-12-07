@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseConfig, ConfigError, DEFAULT_CONFIG, filterDiff, fileStats, mergeSearches, skipReason, reviewSkipReason, overlappingPrs, pendingLine } from './pr-review.mjs';
+import { parseConfig, ConfigError, DEFAULT_CONFIG, filterDiff, fileStats, mergeSearches, skipReason, reviewSkipReason, overlappingPrs, pendingLine, ghErrorMessage } from './pr-review.mjs';
 
 const fieldOf = (text) => {
   try { parseConfig(text); } catch (error) { assert.ok(error instanceof ConfigError); return error.field; }
@@ -210,4 +210,14 @@ test('reports a PR whose review state cannot be read and keeps going', () => {
 test('returns null for a PR skipped by review state', () => {
   const readState = () => ({ headRefOid: 'x', reviewThreads: { nodes: [] }, reviews: { nodes: [{ author: { login: 'me' }, state: 'APPROVED' }] } });
   assert.equal(pendingLine({ url: 'u', repo: 'acme/web', number: 1 }, readState, cfg(), 'me'), null);
+});
+
+test('names the gh call that timed out', () => {
+  const error = Object.assign(new Error('spawnSync gh ETIMEDOUT'), { code: 'ETIMEDOUT' });
+  assert.equal(ghErrorMessage(error, ['search', 'prs', '--owner', 'acme']), 'gh search prs --owner acme timed out after 60s');
+});
+
+test('keeps the first line of other gh errors', () => {
+  const error = Object.assign(new Error('Command failed'), { stderr: 'HTTP 502: Bad Gateway\nmore' });
+  assert.equal(ghErrorMessage(error, ['api', 'user']), 'gh api user failed: HTTP 502: Bad Gateway');
 });
