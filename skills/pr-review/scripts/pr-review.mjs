@@ -55,6 +55,35 @@ export function parseConfig(text) {
   return config;
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function mergeSearches(...lists) {
+  const byUrl = new Map();
+  for (const item of lists.flat()) {
+    if (byUrl.has(item.url)) continue;
+    byUrl.set(item.url, {
+      url: item.url,
+      repo: item.repository.nameWithOwner,
+      number: item.number,
+      author: item.author?.login ?? '',
+      isDraft: Boolean(item.isDraft),
+      labels: (item.labels ?? []).map((label) => label.name),
+      updatedAt: item.updatedAt,
+    });
+  }
+  return [...byUrl.values()];
+}
+
+export function skipReason(pr, config, now) {
+  const { skip } = config;
+  if (skip.drafts && pr.isDraft) return 'draft';
+  if (skip.authors.some((name) => pr.author.includes(name))) return 'author';
+  if (skip.repos.some((repo) => repo === pr.repo || repo === pr.repo.split('/')[1])) return 'repo';
+  if (pr.labels.some((label) => skip.labels.includes(label))) return 'label';
+  if (skip.staleDays !== null && now - new Date(pr.updatedAt) > skip.staleDays * DAY_MS) return 'stale';
+  return null;
+}
+
 export const SKIPPED_PATH = /(^|\/)(pnpm-lock\.yaml|package-lock\.json|yarn\.lock|bun\.lockb?|docs\.lock\.json)$|(^|\/)(generated|__snapshots__|dist)\/|\.snap$|\.contract\.json$|\.min\.(js|css)$/;
 
 export function filterDiff(raw, onlyRegex) {
@@ -112,6 +141,19 @@ function gh(args) {
   return execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
 }
 
+const SEARCH_FLAG = { 'review-requested': '--review-requested=@me', assigned: '--assignee=@me' };
+const SEARCH_FIELDS = 'repository,number,author,isDraft,labels,updatedAt,url';
+
+function searchPrs(config) {
+  const lists = [];
+  for (const org of config.orgs) {
+    for (const include of config.include) {
+      lists.push(JSON.parse(gh(['search', 'prs', SEARCH_FLAG[include], '--owner', org, '--state', 'open', '--limit', '100', '--json', SEARCH_FIELDS])));
+    }
+  }
+  return mergeSearches(...lists).filter((pr) => skipReason(pr, config, new Date()) === null);
+}
+
 function prDiff(repo, number) {
   if (!repo || !number) fail(USAGE);
   return gh(['pr', 'diff', String(number), '-R', repo]);
@@ -153,6 +195,7 @@ const USAGE = `Usage: pr-review.mjs <command>
 function main([command, ...args]) {
   const commands = {
     config: () => console.log(JSON.stringify(loadConfig(), null, 2)),
+    pending: () => searchPrs(loadConfig()).forEach((pr) => console.log(pr.url)),
     diff: ([repo, number, only]) => console.log(filterDiff(prDiff(repo, number), only)),
     files: ([repo, number]) => console.log(fileStats(prDiff(repo, number))),
   };

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseConfig, ConfigError, DEFAULT_CONFIG, filterDiff, fileStats } from './pr-review.mjs';
+import { parseConfig, ConfigError, DEFAULT_CONFIG, filterDiff, fileStats, mergeSearches, skipReason } from './pr-review.mjs';
 
 const fieldOf = (text) => {
   try { parseConfig(text); } catch (error) { assert.ok(error instanceof ConfigError); return error.field; }
@@ -113,4 +113,48 @@ test('drops every skipped kind of path', () => {
   for (const path of ['package-lock.json', 'yarn.lock', 'bun.lockb', 'a/__snapshots__/x.snap', 'b.snap', 'x/docs.lock.json', 'c/use.contract.json', 'd/app.min.js', 'dist/index.js']) {
     assert.equal(filterDiff(`diff --git a/${path} b/${path}\n@@ -1 +1 @@\n-a\n+b`), '', path);
   }
+});
+
+const item = (over = {}) => ({
+  url: 'https://github.com/acme/web/pull/1', number: 1, repository: { nameWithOwner: 'acme/web' },
+  author: { login: 'ada' }, isDraft: false, labels: [], updatedAt: '2026-12-01T10:00:00Z', ...over,
+});
+const cfg = (skip = {}) => parseConfig(JSON.stringify({ orgs: ['acme'], skip }));
+const NOW = new Date('2026-12-07T10:00:00Z');
+
+test('lists a PR found by both searches once', () => {
+  const second = item({ url: 'https://github.com/acme/web/pull/2', number: 2 });
+  const prs = mergeSearches([item(), second], [item()]);
+  assert.deepEqual(prs.map((pr) => pr.number), [1, 2]);
+  assert.equal(prs[0].repo, 'acme/web');
+  assert.equal(prs[0].author, 'ada');
+});
+
+test('skips drafts only while the option is on', () => {
+  const [pr] = mergeSearches([item({ isDraft: true })]);
+  assert.equal(skipReason(pr, cfg(), NOW), 'draft');
+  assert.equal(skipReason(pr, cfg({ drafts: false }), NOW), null);
+});
+
+test('skips authors whose login contains a listed name', () => {
+  const [bot] = mergeSearches([item({ author: { login: 'dependabot[bot]' } })]);
+  const [app] = mergeSearches([item({ author: { login: 'app/renovate' } })]);
+  assert.equal(skipReason(bot, cfg(), NOW), 'author');
+  assert.equal(skipReason(app, cfg(), NOW), 'author');
+  assert.equal(skipReason(bot, cfg({ authors: [] }), NOW), null);
+});
+
+test('skips listed repos and labels', () => {
+  const [pr] = mergeSearches([item({ labels: [{ name: 'wip' }] })]);
+  assert.equal(skipReason(pr, cfg({ repos: ['acme/web'] }), NOW), 'repo');
+  assert.equal(skipReason(pr, cfg({ repos: ['web'] }), NOW), 'repo');
+  assert.equal(skipReason(pr, cfg({ labels: ['wip'] }), NOW), 'label');
+  assert.equal(skipReason(pr, cfg({ labels: ['other'] }), NOW), null);
+});
+
+test('skips PRs not updated in staleDays, never when staleDays is null', () => {
+  const [pr] = mergeSearches([item({ updatedAt: '2026-11-20T10:00:00Z' })]);
+  assert.equal(skipReason(pr, cfg({ staleDays: 14 }), NOW), 'stale');
+  assert.equal(skipReason(pr, cfg({ staleDays: 30 }), NOW), null);
+  assert.equal(skipReason(pr, cfg(), NOW), null);
 });
