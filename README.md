@@ -80,7 +80,7 @@ Review, TDD, and simplification flow through skill auto-trigger on natural langu
 | --- | --- |
 | `mzyx-skills:think` | rough idea → decision-complete plan before code |
 | `mzyx-skills:design` | UI direction-lock + screenshot iteration |
-| `mzyx-skills:design-language` | the house look for the user's own sites and tools (engineering sheet, red for the person) and the one-hue colour rule |
+| `mzyx-skills:color-rule` | derive a palette from one main colour with the golden ratio: accent, complementary tint and dark contrast |
 | `mzyx-skills:check` | solo diff review + verification, then commit, release and push (`/ship` is the gate before merge) |
 | `mzyx-skills:hunt` | hypothesis-first root-cause debugging |
 | `mzyx-skills:learn` | six-phase research → publish workflow |
