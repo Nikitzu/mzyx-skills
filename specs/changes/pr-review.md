@@ -29,6 +29,7 @@ node skills/pr-review/scripts/pr-review.mjs config
 node skills/pr-review/scripts/pr-review.mjs pending
 node skills/pr-review/scripts/pr-review.mjs files <owner/repo> <number>
 node skills/pr-review/scripts/pr-review.mjs diff <owner/repo> <number> [path-regex]
+node skills/pr-review/scripts/pr-review.mjs overlaps <owner/repo> <number>
 node --test skills/pr-review/scripts/*.test.mjs
 claude plugin validate .
 ```
@@ -37,7 +38,7 @@ claude plugin validate .
 
 ```
 skills/pr-review/SKILL.md                    trigger, setup, review procedure, anchor rule, result, loop
-skills/pr-review/scripts/pr-review.mjs       CLI: config, pending, files, diff
+skills/pr-review/scripts/pr-review.mjs       CLI: config, pending, files, diff, overlaps
 skills/pr-review/scripts/pr-review.test.mjs  node:test, recorded gh responses, no network
 README.md                                    one entry for the skill
 .claude-plugin/plugin.json                   0.13.0
@@ -107,6 +108,9 @@ WHEN the reviewer reads a PR's diff THE SYSTEM SHALL drop lockfiles, generated f
 ### Review rules
 WHEN a PR is reviewed THE SYSTEM SHALL use the repository's review guidance (`.github/instructions/*review*`, `.github/copilot-instructions.md`, the PR checklist in AGENTS.md or CLAUDE.md, CONTRIBUTING.md) and the configured rulesFile, and the built-in checklist when none exists.
 
+### Overlapping PRs
+WHEN a PR is reviewed THE SYSTEM SHALL list the other open PRs in the same repository that change any of the same files, and the reviewer SHALL raise a finding when one duplicates or conflicts with the PR under review.
+
 ### Single reviewer
 THE SYSTEM SHALL review each PR in one pass by the session's own model, without subagents.
 
@@ -156,6 +160,7 @@ WHEN the loop starts THE SYSTEM SHALL tell the user that it runs only while the 
 - Scheduling: the session job only; no headless mode.
 - Implementation: one Node script with node:test; `gh` is the only external tool.
 - No ticket lookup in the generic skill.
+- Overlapping PRs (added during build, after the first dry run missed a clash between two PRs adding the same feature): the script finds open PRs touching the same files in one call; the reviewer judges whether they clash.
 - The local `~/.claude/skills/pr-review` stays until the user migrates to the plugin version.
 
 ## Open Questions

@@ -94,6 +94,14 @@ export function reviewSkipReason(state, config, me) {
   return null;
 }
 
+export function overlappingPrs(target, others) {
+  const targetPaths = new Set(target.files.map((file) => file.path));
+  return others
+    .filter((pr) => pr.number !== target.number)
+    .map((pr) => ({ number: pr.number, title: pr.title, author: pr.author?.login ?? '', shared: pr.files.map((file) => file.path).filter((path) => targetPaths.has(path)) }))
+    .filter((pr) => pr.shared.length > 0);
+}
+
 export const SKIPPED_PATH = /(^|\/)(pnpm-lock\.yaml|package-lock\.json|yarn\.lock|bun\.lockb?|docs\.lock\.json)$|(^|\/)(generated|__snapshots__|dist)\/|\.snap$|\.contract\.json$|\.min\.(js|css)$/;
 
 export function filterDiff(raw, onlyRegex) {
@@ -191,6 +199,13 @@ function pending() {
   }
 }
 
+function overlaps([repo, number]) {
+  if (!repo || !number) fail(USAGE);
+  const open = JSON.parse(gh(['pr', 'list', '-R', repo, '--state', 'open', '--limit', '100', '--json', 'number,title,author,files']));
+  const target = open.find((pr) => pr.number === Number(number)) ?? JSON.parse(gh(['pr', 'view', String(number), '-R', repo, '--json', 'number,title,author,files']));
+  for (const pr of overlappingPrs(target, open)) console.log(`#${pr.number} ${pr.title} (${pr.author}): ${pr.shared.join(', ')}`);
+}
+
 function prDiff(repo, number) {
   if (!repo || !number) fail(USAGE);
   return gh(['pr', 'diff', String(number), '-R', repo]);
@@ -227,12 +242,14 @@ const USAGE = `Usage: pr-review.mjs <command>
   config                               print the checked config
   pending                              PRs to review: "<url> <headSha>", or "<url> error: <message>"
   files <owner/repo> <number>          kept files: "+adds -dels path"
-  diff <owner/repo> <number> [regex]   filtered diff, "+N" added and "-N" deleted lines`;
+  diff <owner/repo> <number> [regex]   filtered diff, "+N" added and "-N" deleted lines
+  overlaps <owner/repo> <number>       other open PRs changing the same files`;
 
 function main([command, ...args]) {
   const commands = {
     config: () => console.log(JSON.stringify(loadConfig(), null, 2)),
     pending,
+    overlaps,
     diff: ([repo, number, only]) => console.log(filterDiff(prDiff(repo, number), only)),
     files: ([repo, number]) => console.log(fileStats(prDiff(repo, number))),
   };

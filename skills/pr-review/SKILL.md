@@ -7,7 +7,7 @@ description: Single-reviewer, token-lean review of GitHub pull requests, with a 
 
 You are the only reviewer. Don't start subagents or parallel reviewers: the user pays for every token, and one careful pass over a filtered diff catches what a fleet of agents would, at a fraction of the cost. For the same reason, read only what the steps below ask for.
 
-Script: `node <skill dir>/scripts/pr-review.mjs` with `config`, `pending`, `files <owner/repo> <n>` or `diff <owner/repo> <n> [path-regex]`. `<skill dir>` is the base directory shown when this skill loads. It needs the GitHub CLI, logged in; when it says how to fix that, pass the message on and stop.
+Script: `node <skill dir>/scripts/pr-review.mjs` with `config`, `pending`, `files <owner/repo> <n>`, `diff <owner/repo> <n> [path-regex]` or `overlaps <owner/repo> <n>`. `<skill dir>` is the base directory shown when this skill loads. It needs the GitHub CLI, logged in; when it says how to fix that, pass the message on and stop.
 
 ## Setup
 
@@ -47,6 +47,7 @@ For "my PRs" or "PRs waiting on me", run `pr-review.mjs pending`. Each line is `
 1. **Facts, one call each:**
    - `gh pr view <n> -R <repo> --json title,body,baseRefName,headRefOid,author`: keep the body's first 1500 characters.
    - `gh pr checks <n> -R <repo>`: keep only failing lines. If a check fails and the base is another PR's branch, check that PR too; when it fails there as well, call the failure inherited, so the author isn't blamed for it.
+   - `pr-review.mjs overlaps <repo> <n>`: other open PRs changing the same files. When one adds the same feature or makes a conflicting change, raise it as a finding: whichever merges second will conflict, and two versions of one API are worse than either.
 2. **Rules, once per session per repo:** the first of the repository's review guidance files that exists on its default branch, read with `gh api`: `.github/instructions/` files with "review" in the name, `.github/copilot-instructions.md`, the PR checklist in `AGENTS.md` or `CLAUDE.md`, `CONTRIBUTING.md`. Add the config's `rulesFile` when it is set. With neither, use the built-in checklist below. Team guidance holds the conventions that make a review worth reading.
 3. **Diff:** run `pr-review.mjs files <repo> <n>` first. Up to about 60k characters of kept changes, read `pr-review.mjs diff <repo> <n>` whole. Above that, read hooks, helpers, API, pages and anything shared first, through the path-regex argument, and say in the result which parts you read. The script drops lockfiles, generated code, snapshots and contract JSON, which are large and rarely where bugs are.
 4. **Verify before you claim:** check each finding against the code it depends on: a few lines through `gh api` or `git show`, or a package's source. Drop findings you cannot confirm, or label them QUESTION. Check that removed code was not simply moved (it reappears as added lines elsewhere in the diff). A wrong comment costs the author more time than a missed nit.

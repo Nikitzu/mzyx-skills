@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseConfig, ConfigError, DEFAULT_CONFIG, filterDiff, fileStats, mergeSearches, skipReason, reviewSkipReason } from './pr-review.mjs';
+import { parseConfig, ConfigError, DEFAULT_CONFIG, filterDiff, fileStats, mergeSearches, skipReason, reviewSkipReason, overlappingPrs } from './pr-review.mjs';
 
 const fieldOf = (text) => {
   try { parseConfig(text); } catch (error) { assert.ok(error instanceof ConfigError); return error.field; }
@@ -188,4 +188,11 @@ test('skips a PR with an unresolved thread the user commented in', () => {
 test('ignores resolved threads and threads without the user', () => {
   assert.equal(reviewSkipReason(state({ reviewThreads: { nodes: [thread(true, 'me')] } }), cfg(), 'me'), null);
   assert.equal(reviewSkipReason(state({ reviewThreads: { nodes: [thread(false, 'bob')] } }), cfg(), 'me'), null);
+});
+
+test('lists other open PRs that touch the same files, with the shared paths', () => {
+  const pr = (number, ...paths) => ({ number, title: `pr ${number}`, author: { login: 'ada' }, files: paths.map((path) => ({ path })) });
+  const target = pr(406, 'src/select/Select.tsx', 'src/select/useSelect.ts');
+  const found = overlappingPrs(target, [target, pr(403, 'src/select/Select.tsx', 'src/select/useSelect.ts', 'README.md'), pr(410, 'src/button/Button.tsx')]);
+  assert.deepEqual(found, [{ number: 403, title: 'pr 403', author: 'ada', shared: ['src/select/Select.tsx', 'src/select/useSelect.ts'] }]);
 });
