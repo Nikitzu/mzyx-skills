@@ -62,8 +62,10 @@ For "my PRs" or "PRs waiting on me", run `pr-review.mjs pending`. Each line is `
 ## Anchor rule
 
 A comment goes only on a numbered line from `pr-review.mjs diff`, because GitHub accepts comments only on lines inside the diff:
-- `+N`: the new file's line N (right side).
-- `-N`: the old file's line N, deleted (left side; say "left side, deleted line").
+- `+N`: the new file's line N. Write it as `path:N` followed by "(added line)".
+- `-N`: the old file's line N. Write it as `path:N` followed by "(removed line)"; GitHub shows it on the left side.
+
+Always name which one it is: in GitHub's split view the same number on the other side is a different line, often a blank one.
 
 Unnumbered lines are context; don't anchor on them. When a file has only deletions, use its `-N` line or an added line elsewhere that belongs to the same change.
 
@@ -79,14 +81,14 @@ Unnumbered lines are context; don't anchor on them. When a file has only deletio
 Per PR, in this order:
 
 - The link, then the action: **approved**, **would approve**, or **comments**. Note inherited red CI in one line.
-- Each comment: `path:line` in bold code, then a code block with at most three short sentences, plain and lowercase, starting with `ACTION NEEDED:`, `QUESTION:` or `FYI:`.
+- Each comment: `path:line` in bold code followed by "(added line)" or "(removed line)", then a code block with at most three short sentences, plain and lowercase, starting with `ACTION NEEDED:`, `QUESTION:` or `FYI:`.
 - One closing line: what you did not read or run.
 
 **Example:**
 
 https://github.com/acme/web/pull/12: **comments**
 
-**`src/users/hooks/useUserRows.ts:21`**
+**`src/users/hooks/useUserRows.ts:21`** (added line)
 ```
 FYI: name and email searches each fetch at most 100 users and page in the browser, so an org with more matches silently loses the rest.
 ```
