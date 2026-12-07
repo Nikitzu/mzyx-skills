@@ -92,6 +92,7 @@ Review, TDD, and simplification flow through skill auto-trigger on natural langu
 
 | Skill | When |
 | --- | --- |
+| `mzyx-skills:pr-review` | one reviewer for the PRs waiting on you in the orgs you configure: approves clean ones, shows `file:line` comments in chat, optional scheduled loop (needs the GitHub CLI) |
 | `mzyx-skills:visual-recap` | turn a PR/branch/diff into a local interactive recap before line-by-line review |
 | `mzyx-skills:agent-watchdog` | audit another agent's session, PR, or branch against what was actually asked |
 | `mzyx-skills:plan-arbiter` | two or more competing plans exist → one decision memo and execution path |
