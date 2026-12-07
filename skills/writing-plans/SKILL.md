@@ -99,13 +99,17 @@ Every task must be concrete enough to start without asking. These are **plan fai
 
 After writing the complete plan, look at the spec with fresh eyes and check the plan against it. This is a checklist you run yourself — not a subagent dispatch.
 
-**1. Spec coverage:** Every Added and Modified requirement name in the change appears in some task's Covers. List any that do not.
+**1. Coverage, both ways (read-only first):** Before fixing anything, write two lists from the change and the tasks file:
+- Added and Modified requirements that no task's Covers names.
+- Tasks whose Covers names no requirement of the change, or names none.
+
+Put both lists in the message that presents the plan, and write "none" for an empty one. A requirement with no task gets a task. A task with no requirement is scope creep or a missing requirement: drop the task, or propose the requirement to the person. Never edit the change to fit the plan.
 
 **2. Placeholder scan:** Search your plan for red flags — any of the patterns from the "No Placeholders" section above. Fix them.
 
 **3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
 
-If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
+Fix placeholder and type issues inline. No need to re-review, just fix and move on.
 
 ## Execution Handoff
 

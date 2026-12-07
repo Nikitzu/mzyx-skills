@@ -171,3 +171,9 @@ WHERE the repository has `.plumb/rules.yaml` and `plumb` is installed THE SYSTEM
 
 ### No agent approval
 THE SYSTEM SHALL NOT run `plumb approve` or write any approval on the user's behalf during `/ship`.
+
+### Plan coverage check
+WHEN `/plan` has written the tasks file THE SYSTEM SHALL report, before asking for review and without editing any file, every Added or Modified requirement no task covers and every task whose Covers names no requirement of the change, stating "none" for an empty list.
+
+### Coverage gaps never rewrite intent
+IF a task covers no requirement of the change, THEN THE SYSTEM SHALL either drop the task or propose the missing requirement to the person, and SHALL NOT edit the change file to fit the plan.

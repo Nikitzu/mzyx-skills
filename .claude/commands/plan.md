@@ -11,7 +11,8 @@ Read the open change (`specs/changes/<name>.md`), its area's living spec (`specs
 3. Slice work vertically (one complete path per task, not horizontal layers)
 4. Write tasks with the requirements they cover, acceptance criteria and verification commands
 5. Add checkpoints between phases
-6. Present the plan for human review
+6. Run the coverage check from the skill's Self-Review: list requirements with no task and tasks with no requirement, "none" when empty, and change nothing while listing
+7. Present the plan for human review with both lists
 
 Save the plan to `specs/changes/<name>.tasks.md` as checkbox tasks with Covers, Acceptance, Verify and Files, and make sure `specs/changes/*.tasks.md` is in `.gitignore`. Write no `plan.md`, `todo.md`, `tasks/` or `docs/plans/`.
 
