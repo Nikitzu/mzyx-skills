@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseConfig, ConfigError, DEFAULT_CONFIG, filterDiff, fileStats, mergeSearches, skipReason } from './pr-review.mjs';
+import { parseConfig, ConfigError, DEFAULT_CONFIG, filterDiff, fileStats, mergeSearches, skipReason, reviewSkipReason } from './pr-review.mjs';
 
 const fieldOf = (text) => {
   try { parseConfig(text); } catch (error) { assert.ok(error instanceof ConfigError); return error.field; }
@@ -157,4 +157,35 @@ test('skips PRs not updated in staleDays, never when staleDays is null', () => {
   assert.equal(skipReason(pr, cfg({ staleDays: 14 }), NOW), 'stale');
   assert.equal(skipReason(pr, cfg({ staleDays: 30 }), NOW), null);
   assert.equal(skipReason(pr, cfg(), NOW), null);
+});
+
+const state = (over = {}) => ({
+  headRefOid: 'abc123',
+  reviewThreads: { nodes: [] },
+  reviews: { nodes: [] },
+  ...over,
+});
+const thread = (isResolved, ...logins) => ({ isResolved, comments: { nodes: logins.map((login) => ({ author: { login } })) } });
+const review = (login, state) => ({ author: { login }, state });
+
+test('skips a PR the user approved, at any commit', () => {
+  const approved = state({ reviews: { nodes: [review('me', 'COMMENTED'), review('me', 'APPROVED')] } });
+  assert.equal(reviewSkipReason(approved, cfg(), 'me'), 'approved');
+  assert.equal(reviewSkipReason(approved, cfg({ approvedByMe: false }), 'me'), null);
+});
+
+test('reviews again once the approval is dismissed or came from someone else', () => {
+  assert.equal(reviewSkipReason(state({ reviews: { nodes: [review('me', 'DISMISSED')] } }), cfg(), 'me'), null);
+  assert.equal(reviewSkipReason(state({ reviews: { nodes: [review('bob', 'APPROVED')] } }), cfg(), 'me'), null);
+});
+
+test('skips a PR with an unresolved thread the user commented in', () => {
+  const open = state({ reviewThreads: { nodes: [thread(false, 'bob', 'me')] } });
+  assert.equal(reviewSkipReason(open, cfg(), 'me'), 'open-thread');
+  assert.equal(reviewSkipReason(open, cfg({ myOpenThreads: false }), 'me'), null);
+});
+
+test('ignores resolved threads and threads without the user', () => {
+  assert.equal(reviewSkipReason(state({ reviewThreads: { nodes: [thread(true, 'me')] } }), cfg(), 'me'), null);
+  assert.equal(reviewSkipReason(state({ reviewThreads: { nodes: [thread(false, 'bob')] } }), cfg(), 'me'), null);
 });

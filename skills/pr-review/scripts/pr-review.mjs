@@ -84,6 +84,16 @@ export function skipReason(pr, config, now) {
   return null;
 }
 
+export function reviewSkipReason(state, config, me) {
+  if (config.skip.approvedByMe && state.reviews.nodes.some((review) => review.author?.login === me && review.state === 'APPROVED')) return 'approved';
+  if (
+    config.skip.myOpenThreads &&
+    state.reviewThreads.nodes.some((thread) => !thread.isResolved && thread.comments.nodes.some((comment) => comment.author?.login === me))
+  )
+    return 'open-thread';
+  return null;
+}
+
 export const SKIPPED_PATH = /(^|\/)(pnpm-lock\.yaml|package-lock\.json|yarn\.lock|bun\.lockb?|docs\.lock\.json)$|(^|\/)(generated|__snapshots__|dist)\/|\.snap$|\.contract\.json$|\.min\.(js|css)$/;
 
 export function filterDiff(raw, onlyRegex) {
@@ -154,6 +164,33 @@ function searchPrs(config) {
   return mergeSearches(...lists).filter((pr) => skipReason(pr, config, new Date()) === null);
 }
 
+const REVIEW_STATE_QUERY = `query($owner: String!, $name: String!, $number: Int!) {
+  repository(owner: $owner, name: $name) { pullRequest(number: $number) {
+    headRefOid
+    reviewThreads(first: 100) { nodes { isResolved comments(first: 100) { nodes { author { login } } } } }
+    reviews(last: 100) { nodes { author { login } state } }
+  } }
+}`;
+
+function reviewState(pr) {
+  const [owner, name] = pr.repo.split('/');
+  const response = JSON.parse(gh(['api', 'graphql', '-f', `query=${REVIEW_STATE_QUERY}`, '-F', `owner=${owner}`, '-F', `name=${name}`, '-F', `number=${pr.number}`]));
+  return response.data.repository.pullRequest;
+}
+
+function pending() {
+  const config = loadConfig();
+  const me = gh(['api', 'user', '--jq', '.login']).trim();
+  for (const pr of searchPrs(config)) {
+    try {
+      const state = reviewState(pr);
+      if (reviewSkipReason(state, config, me) === null) console.log(`${pr.url} ${state.headRefOid}`);
+    } catch (error) {
+      console.log(`${pr.url} error: ${String(error.stderr || error.message).trim().split('\n')[0]}`);
+    }
+  }
+}
+
 function prDiff(repo, number) {
   if (!repo || !number) fail(USAGE);
   return gh(['pr', 'diff', String(number), '-R', repo]);
@@ -195,7 +232,7 @@ const USAGE = `Usage: pr-review.mjs <command>
 function main([command, ...args]) {
   const commands = {
     config: () => console.log(JSON.stringify(loadConfig(), null, 2)),
-    pending: () => searchPrs(loadConfig()).forEach((pr) => console.log(pr.url)),
+    pending,
     diff: ([repo, number, only]) => console.log(filterDiff(prDiff(repo, number), only)),
     files: ([repo, number]) => console.log(fileStats(prDiff(repo, number))),
   };
