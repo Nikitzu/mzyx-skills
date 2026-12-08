@@ -134,3 +134,6 @@ WHEN the loop starts THE SYSTEM SHALL tell the user that it runs only while the 
 
 ### Several schedules
 WHERE schedule is a list of cron expressions THE SYSTEM SHALL accept it, check each entry, and use `0 9,13 * * 1-5` and `20 16 * * 1-5` as the default, so the last run lands between 16:20 and 16:50.
+
+### Large diffs
+WHEN GitHub refuses a pull request's diff because it changes more than 300 files THE SYSTEM SHALL build the diff from the pull request's file list, which covers up to 3000 files, and filter and number it the same way.

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseConfig, ConfigError, DEFAULT_CONFIG, filterDiff, fileStats, mergeSearches, skipReason, reviewSkipReason, overlappingPrs, pendingLine, ghErrorMessage } from './pr-review.mjs';
+import { parseConfig, ConfigError, DEFAULT_CONFIG, filterDiff, fileStats, mergeSearches, skipReason, reviewSkipReason, overlappingPrs, pendingLine, ghErrorMessage, diffFromFiles, isTooManyFiles } from './pr-review.mjs';
 
 const fieldOf = (text) => {
   try { parseConfig(text); } catch (error) { assert.ok(error instanceof ConfigError); return error.field; }
@@ -249,4 +249,24 @@ test('reviews again when any of the user open threads has a reply', () => {
 test('keeps skipping while the user had the last word in every open thread', () => {
   const waiting = state({ reviewThreads: { nodes: [thread(false, 'me'), thread(false, 'bob', 'me'), thread(true, 'me', 'bob')] } });
   assert.equal(reviewSkipReason(waiting, cfg(), 'me'), 'open-thread');
+});
+
+test('rebuilds a diff from the file list when GitHub refuses one over 300 files', () => {
+  const files = [
+    { filename: 'src/a.ts', status: 'modified', patch: '@@ -1,2 +1,2 @@\n keep\n-old\n+new' },
+    { filename: 'src/b.ts', previous_filename: 'src/old-b.ts', status: 'renamed', patch: '@@ -3 +3 @@\n-x\n+y' },
+    { filename: 'big.bin', status: 'modified' },
+  ];
+  const text = diffFromFiles(files);
+  assert.ok(text.includes('diff --git a/src/old-b.ts b/src/b.ts'));
+  const lines = filterDiff(text).split('\n');
+  assert.ok(lines.includes('-2 old'));
+  assert.ok(lines.includes('+2 new'));
+  assert.ok(lines.includes('+3 y'));
+  assert.ok(lines.includes('## big.bin'));
+});
+
+test('spots the refusal GitHub gives for diffs over 300 files', () => {
+  assert.equal(isTooManyFiles(new Error('gh pr diff 1 failed: could not find pull request diff: HTTP 406: Sorry, the diff exceeded the maximum number of files (300).')), true);
+  assert.equal(isTooManyFiles(new Error('gh pr diff 1 failed: HTTP 404: Not Found')), false);
 });

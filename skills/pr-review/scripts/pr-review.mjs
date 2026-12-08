@@ -120,6 +120,14 @@ export function ghErrorMessage(error, args) {
 
 export const SKIPPED_PATH = /(^|\/)(pnpm-lock\.yaml|package-lock\.json|yarn\.lock|bun\.lockb?|docs\.lock\.json)$|(^|\/)(generated|__snapshots__|dist)\/|\.snap$|\.contract\.json$|\.min\.(js|css)$/;
 
+export function diffFromFiles(files) {
+  return files
+    .map((file) => [`diff --git a/${file.previous_filename ?? file.filename} b/${file.filename}`, ...(file.patch ? [file.patch] : [])].join('\n'))
+    .join('\n');
+}
+
+export const isTooManyFiles = (error) => /exceeded the maximum number of files/i.test(String(error?.message));
+
 export function filterDiff(raw, onlyRegex) {
   const only = onlyRegex ? new RegExp(onlyRegex) : null;
   const out = [];
@@ -224,7 +232,13 @@ function overlaps([repo, number]) {
 
 function prDiff(repo, number) {
   if (!repo || !number) fail(USAGE);
-  return gh(['pr', 'diff', String(number), '-R', repo]);
+  try {
+    return gh(['pr', 'diff', String(number), '-R', repo]);
+  } catch (error) {
+    if (!isTooManyFiles(error)) throw error;
+    const lines = gh(['api', `repos/${repo}/pulls/${number}/files`, '--paginate', '--jq', '.[] | {filename, previous_filename, patch}']);
+    return diffFromFiles(lines.split('\n').filter(Boolean).map((line) => JSON.parse(line)));
+  }
 }
 
 function checkGh() {
