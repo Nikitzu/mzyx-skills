@@ -137,3 +137,6 @@ WHERE schedule is a list of cron expressions THE SYSTEM SHALL accept it, check e
 
 ### Large diffs
 WHEN GitHub refuses a pull request's diff because it changes more than 300 files THE SYSTEM SHALL build the diff from the pull request's file list, which covers up to 3000 files, and filter and number it the same way.
+
+### No obvious comments
+THE SYSTEM SHALL NOT raise as a comment a release or deploy order, a merge prerequisite or a follow-up that the description or a reply already states, nor test fixtures, sample data or the values a test asserts.
