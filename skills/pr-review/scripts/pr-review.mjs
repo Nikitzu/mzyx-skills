@@ -13,7 +13,7 @@ export const DEFAULT_CONFIG = Object.freeze({
   skip: { drafts: true, approvedByMe: true, myOpenThreads: true, authors: ['dependabot', 'renovate'], repos: [], labels: [], staleDays: null },
   autoApprove: true,
   rulesFile: null,
-  schedule: ['0 9,13 * * 1-5', '50 16 * * 1-5'],
+  schedule: ['0 9,13 * * 1-5', '20 16 * * 1-5'],
 });
 
 export class ConfigError extends Error {

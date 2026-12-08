@@ -222,8 +222,8 @@ test('keeps the first line of other gh errors', () => {
   assert.equal(ghErrorMessage(error, ['api', 'user']), 'gh api user failed: HTTP 502: Bad Gateway');
 });
 
-test('defaults to three weekday runs: 9:00, 13:00 and 16:50', () => {
-  assert.deepEqual(parseConfig('{"orgs":["acme"]}').schedule, ['0 9,13 * * 1-5', '50 16 * * 1-5']);
+test('defaults to three weekday runs: 9:00, 13:00 and 16:20', () => {
+  assert.deepEqual(parseConfig('{"orgs":["acme"]}').schedule, ['0 9,13 * * 1-5', '20 16 * * 1-5']);
 });
 
 test('accepts one schedule as a string or several as a list', () => {

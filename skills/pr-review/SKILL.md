@@ -21,7 +21,7 @@ Run setup when `pr-review.mjs config` reports no config, or when the user asks t
 6. Skip PRs with no update in N days [off].
 7. Approve PRs with no findings automatically [yes].
 8. An extra rules file applied to every review, such as a team checklist [none].
-9. Loop schedule as one cron expression or a list of them [`0 9,13 * * 1-5` and `50 16 * * 1-5`: 9:00, 13:00 and 16:50 on weekdays].
+9. Loop schedule as one cron expression or a list of them [`0 9,13 * * 1-5` and `20 16 * * 1-5`: 9:00, 13:00 and 16:20 on weekdays; Claude Code delays each job by up to 30 minutes, so a 16:20 run still lands before 17:00].
 
 Write the answers to `~/.config/pr-review/config.json` with this shape, then run `pr-review.mjs config` and show the summary it prints:
 
@@ -32,7 +32,7 @@ Write the answers to `~/.config/pr-review/config.json` with this shape, then run
   "skip": { "drafts": true, "approvedByMe": true, "myOpenThreads": true, "authors": ["dependabot", "renovate"], "repos": [], "labels": [], "staleDays": null },
   "autoApprove": true,
   "rulesFile": null,
-  "schedule": ["0 9,13 * * 1-5", "50 16 * * 1-5"]
+  "schedule": ["0 9,13 * * 1-5", "20 16 * * 1-5"]
 }
 ```
 
@@ -97,7 +97,7 @@ Not read: tests and stories.
 
 ## Loop
 
-When the user asks to start the review loop, read `schedule` from `pr-review.mjs config` and create one recurring CronCreate job per entry (a single cron expression cannot mix minutes, so 9:00 and 16:50 need two jobs), each with this prompt: "PR review loop: run `node <skill dir>/scripts/pr-review.mjs pending` (use the real path). If it prints nothing, end the turn with no message. Otherwise use the pr-review skill to review each PR it lists, one at a time." Fill in the real script path when you create the job.
+When the user asks to start the review loop, read `schedule` from `pr-review.mjs config` and create one recurring CronCreate job per entry (a single cron expression cannot mix minutes, so 9:00 and 16:20 need two jobs), each with this prompt: "PR review loop: run `node <skill dir>/scripts/pr-review.mjs pending` (use the real path). If it prints nothing, end the turn with no message. Otherwise use the pr-review skill to review each PR it lists, one at a time." Fill in the real script path when you create the job.
 
 Then tell the user, because none of it is obvious:
 - The job runs only while this Claude Code session is open and idle; a run that falls while the session is closed is skipped, not made up.
