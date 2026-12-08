@@ -15,13 +15,13 @@ Run setup when `pr-review.mjs config` reports no config, or when the user asks t
 
 1. GitHub organisations to review (no default; at least one).
 2. Which PRs: `review-requested`, `assigned`, or both [both].
-3. Skip drafts [yes], PRs you already approved [yes; an approval stands until it is dismissed], PRs where you have an unresolved comment thread [yes].
+3. Skip drafts [yes], PRs you already approved [yes; an approval stands until it is dismissed], PRs waiting on the author, meaning you have unresolved comment threads and nobody has replied to any of them yet [yes; a reply puts the PR back in review].
 4. Authors to skip; a login containing the name matches [dependabot, renovate].
 5. Repos to skip, as `owner/repo` or `repo` [none]; labels to skip [none].
 6. Skip PRs with no update in N days [off].
 7. Approve PRs with no findings automatically [yes].
 8. An extra rules file applied to every review, such as a team checklist [none].
-9. Loop schedule as a cron expression [`0 9,11,13,15,17 * * 1-5`, every two hours from 9 to 17 on weekdays].
+9. Loop schedule as one cron expression or a list of them [`0 9,13 * * 1-5` and `50 16 * * 1-5`: 9:00, 13:00 and 16:50 on weekdays].
 
 Write the answers to `~/.config/pr-review/config.json` with this shape, then run `pr-review.mjs config` and show the summary it prints:
 
@@ -32,7 +32,7 @@ Write the answers to `~/.config/pr-review/config.json` with this shape, then run
   "skip": { "drafts": true, "approvedByMe": true, "myOpenThreads": true, "authors": ["dependabot", "renovate"], "repos": [], "labels": [], "staleDays": null },
   "autoApprove": true,
   "rulesFile": null,
-  "schedule": "0 9,11,13,15,17 * * 1-5"
+  "schedule": ["0 9,13 * * 1-5", "50 16 * * 1-5"]
 }
 ```
 
@@ -97,10 +97,10 @@ Not read: tests and stories.
 
 ## Loop
 
-When the user asks to start the review loop, read `schedule` from `pr-review.mjs config` and create a recurring CronCreate job on it with this prompt: "PR review loop: run `node <skill dir>/scripts/pr-review.mjs pending` (use the real path). If it prints nothing, end the turn with no message. Otherwise use the pr-review skill to review each PR it lists, one at a time." Fill in the real script path when you create the job.
+When the user asks to start the review loop, read `schedule` from `pr-review.mjs config` and create one recurring CronCreate job per entry (a single cron expression cannot mix minutes, so 9:00 and 16:50 need two jobs), each with this prompt: "PR review loop: run `node <skill dir>/scripts/pr-review.mjs pending` (use the real path). If it prints nothing, end the turn with no message. Otherwise use the pr-review skill to review each PR it lists, one at a time." Fill in the real script path when you create the job.
 
 Then tell the user, because none of it is obvious:
 - The job runs only while this Claude Code session is open and idle; a run that falls while the session is closed is skipped, not made up.
 - Resuming the session (`claude --resume` or `--continue`) brings the job back; choosing "Exit and stop tasks" deletes it.
 - It expires after seven days; ask to start the review loop again then.
-- To stop it, ask to stop the review loop: delete the job with CronDelete.
+- To stop it, ask to stop the review loop: delete every loop job with CronDelete.

@@ -13,7 +13,7 @@ export const DEFAULT_CONFIG = Object.freeze({
   skip: { drafts: true, approvedByMe: true, myOpenThreads: true, authors: ['dependabot', 'renovate'], repos: [], labels: [], staleDays: null },
   autoApprove: true,
   rulesFile: null,
-  schedule: '0 9,11,13,15,17 * * 1-5',
+  schedule: ['0 9,13 * * 1-5', '50 16 * * 1-5'],
 });
 
 export class ConfigError extends Error {
@@ -50,9 +50,11 @@ export function parseConfig(text) {
     throw new ConfigError('skip.staleDays', 'must be null or a whole number of days above 0');
   if (typeof config.autoApprove !== 'boolean') throw new ConfigError('autoApprove', 'must be true or false');
   if (config.rulesFile !== null && typeof config.rulesFile !== 'string') throw new ConfigError('rulesFile', 'must be null or a file path');
-  if (typeof config.schedule !== 'string' || config.schedule.trim().split(/\s+/).length !== 5)
-    throw new ConfigError('schedule', 'must be a 5-field cron expression');
-  return config;
+  const schedule = typeof config.schedule === 'string' ? [config.schedule] : config.schedule;
+  const isCron = (entry) => typeof entry === 'string' && entry.trim().split(/\s+/).length === 5;
+  if (!Array.isArray(schedule) || schedule.length === 0 || !schedule.every(isCron))
+    throw new ConfigError('schedule', 'must be a 5-field cron expression or a list of them');
+  return { ...config, schedule };
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -86,11 +88,8 @@ export function skipReason(pr, config, now) {
 
 export function reviewSkipReason(state, config, me) {
   if (config.skip.approvedByMe && state.reviews.nodes.some((review) => review.author?.login === me && review.state === 'APPROVED')) return 'approved';
-  if (
-    config.skip.myOpenThreads &&
-    state.reviewThreads.nodes.some((thread) => !thread.isResolved && thread.comments.nodes.some((comment) => comment.author?.login === me))
-  )
-    return 'open-thread';
+  const mine = state.reviewThreads.nodes.filter((thread) => !thread.isResolved && thread.comments.nodes.some((comment) => comment.author?.login === me));
+  if (config.skip.myOpenThreads && mine.length > 0 && mine.every((thread) => thread.comments.nodes.at(-1)?.author?.login === me)) return 'open-thread';
   return null;
 }
 

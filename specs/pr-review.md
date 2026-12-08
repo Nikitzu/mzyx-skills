@@ -85,7 +85,7 @@ THE SYSTEM SHALL leave out PRs in a repository listed in skip.repos or carrying 
 WHERE skip.approvedByMe is on THE SYSTEM SHALL leave out PRs the user has approved, until that approval is dismissed.
 
 ### Skip open threads
-WHERE skip.myOpenThreads is on THE SYSTEM SHALL leave out PRs with an unresolved review thread the user commented in.
+WHERE skip.myOpenThreads is on THE SYSTEM SHALL leave out PRs where the user has unresolved review threads and the last comment in every one of them is the user's, and review the PR again once any of those threads has a reply.
 
 ### Skip stale
 WHERE skip.staleDays is a number THE SYSTEM SHALL leave out PRs not updated in that many days.
@@ -127,7 +127,10 @@ IF one PR cannot be read or reviewed, THEN THE SYSTEM SHALL note it in one line 
 IF an approval does not land, THEN THE SYSTEM SHALL report GitHub's error and not retry in that run.
 
 ### Review loop
-WHEN the user asks to start the review loop THE SYSTEM SHALL create a session job on the configured schedule that reviews every pending PR and ends silently when there are none.
+WHEN the user asks to start the review loop THE SYSTEM SHALL create one session job per configured schedule entry, each reviewing every pending PR and ending silently when there are none.
 
 ### Loop limits
 WHEN the loop starts THE SYSTEM SHALL tell the user that it runs only while the session is open, returns on resume, and expires after seven days.
+
+### Several schedules
+WHERE schedule is a list of cron expressions THE SYSTEM SHALL accept it, check each entry, and use `0 9,13 * * 1-5` and `50 16 * * 1-5` as the default.

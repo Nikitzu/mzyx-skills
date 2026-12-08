@@ -221,3 +221,32 @@ test('keeps the first line of other gh errors', () => {
   const error = Object.assign(new Error('Command failed'), { stderr: 'HTTP 502: Bad Gateway\nmore' });
   assert.equal(ghErrorMessage(error, ['api', 'user']), 'gh api user failed: HTTP 502: Bad Gateway');
 });
+
+test('defaults to three weekday runs: 9:00, 13:00 and 16:50', () => {
+  assert.deepEqual(parseConfig('{"orgs":["acme"]}').schedule, ['0 9,13 * * 1-5', '50 16 * * 1-5']);
+});
+
+test('accepts one schedule as a string or several as a list', () => {
+  assert.deepEqual(parseConfig('{"orgs":["acme"],"schedule":"0 9 * * 1-5"}').schedule, ['0 9 * * 1-5']);
+  assert.deepEqual(parseConfig('{"orgs":["acme"],"schedule":["0 9 * * *","30 17 * * *"]}').schedule, ['0 9 * * *', '30 17 * * *']);
+});
+
+test('names schedule when a list entry is not a cron expression', () => {
+  assert.equal(fieldOf('{"orgs":["acme"],"schedule":["0 9 * * *","soon"]}'), 'schedule');
+  assert.equal(fieldOf('{"orgs":["acme"],"schedule":[]}'), 'schedule');
+});
+
+test('reviews again once someone answers the user in an open thread', () => {
+  const answered = state({ reviewThreads: { nodes: [thread(false, 'me', 'bob')] } });
+  assert.equal(reviewSkipReason(answered, cfg(), 'me'), null);
+});
+
+test('reviews again when any of the user open threads has a reply', () => {
+  const mixed = state({ reviewThreads: { nodes: [thread(false, 'me'), thread(false, 'me', 'bob')] } });
+  assert.equal(reviewSkipReason(mixed, cfg(), 'me'), null);
+});
+
+test('keeps skipping while the user had the last word in every open thread', () => {
+  const waiting = state({ reviewThreads: { nodes: [thread(false, 'me'), thread(false, 'bob', 'me'), thread(true, 'me', 'bob')] } });
+  assert.equal(reviewSkipReason(waiting, cfg(), 'me'), 'open-thread');
+});
