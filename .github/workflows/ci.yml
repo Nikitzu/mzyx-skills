@@ -18,6 +18,11 @@ jobs:
           node-version: 24
       - name: Script tests
         run: node --test skills/spec-driven-development/scripts/*.test.mjs skills/pr-review/scripts/*.test.mjs
+      - name: No skill body is cut after compaction
+        run: |
+          for f in skills/*/SKILL.md; do
+            [ "$(wc -c < "$f")" -lt 20000 ] || { echo "$f is 20,000 bytes or more, and Claude Code cuts a skill there after compaction"; exit 1; }
+          done
       - name: Every skill a file names exists
         run: |
           for ref in $(grep -rhoE "mzyx-skills:[a-z-]+" skills .claude/commands agents docs README.md | sort -u); do

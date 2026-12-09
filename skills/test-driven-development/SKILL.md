@@ -367,6 +367,7 @@ After completing any implementation:
 
 - [ ] Every new behavior has a corresponding test
 - [ ] All tests pass: `npm test`
+- [ ] "All tests" is the project's suite, not only your file: run the project's test command even when the task named one test file, and report by name any failure it shows, including one you did not cause
 - [ ] Bug fixes include a reproduction test that failed before the fix
 - [ ] Test names describe the behavior being verified
 - [ ] No tests were skipped or disabled

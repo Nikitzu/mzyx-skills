@@ -189,3 +189,13 @@ No longer shipped since 0.15.0
     performance-optimization
   and since 0.16.0:
     check, write
+
+Upstream re-sync, 0.16.1 (9 December 2026)
+
+  Compared against superpowers v7.0.2, agent-skills 0.6.9, waza v3.9.0 and
+  mattpocock/skills v1.3.2. Taken: the visual companion's literal content
+  insertion and absolute --project-dir (superpowers), the CAPTCHA marker in
+  read's fetch script (waza), the whole-suite rule in test-driven-development
+  and the shorter verification-before-completion (superpowers), and the
+  "yes accepts the recommendation" and done rules in grilling (mattpocock).
+  The larger upstream rewrites were not taken.
