@@ -34,4 +34,4 @@ For UI work in any mode, route the visual direction through `mzyx-skills:design`
 - If `TeamCreate` is unavailable, fall back to direct `Agent` tool dispatch — and warn the user that you've degraded from team mode.
 - Tasks must be genuinely independent. If they share state or have ordering, choose mode (b) or (c) instead.
 
-Next step in the flow: `/ship` (or `mzyx-skills:check` for a lighter solo pass).
+Next step in the flow: `/ship`.

@@ -114,18 +114,17 @@ The structured lifecycle:
 - **spec-driven-development** (`/spec`) — multi-file or ambiguous features; pin the *what* before the *how*.
 - **writing-plans** (`/plan`) — clear-enough change; sequence into verifiable tasks.
 - **build** — execute: `subagent-driven-development` (in-session parallel) or `executing-plans` (separate session, checkpoints); `test-driven-development` per task; `verification-before-completion` before done.
-- **check** / **ship** — review-and-act-and-ship; GO/NO-GO.
+- **ship**: the gate before merge; GO/NO-GO.
 
 Two entry points sit outside the pipeline. **wayfinder** takes work too large for one session and charts it as decision tickets, feeding `/plan` once the way is clear. **grilling** is the interview primitive that `brainstorming` and `wayfinder` reach for when a decision needs stress-testing.
 
-**User-invoked only** (the agent will not fire these, so type them): `wayfinder`, `write`.
+**User-invoked only** (the agent will not fire these, so type them): `wayfinder`.
 
 When two skills compete, pick by boundary:
 
 | Need | Use | Not |
 |---|---|---|
 | Find a bug / failure root cause | `hunt` | code review |
-| Review then commit / release / triage | `check` | `hunt` |
 | Full feature design | `brainstorming` | `writing-plans` |
 | Ambiguous feature, pin the *what* | `spec-driven-development` | `writing-plans` |
 | Clear multi-step change, sequence it | `writing-plans` | `spec-driven-development` |

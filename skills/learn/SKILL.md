@@ -16,9 +16,8 @@ Collect, organize, translate, explain, structure. Support the user's thinking; d
 
 ## Pre-check
 
-Check whether `/read` and `/write` skills are installed (look for their SKILL.md in the skills directories). Warn if missing, do not block:
+Check whether the `/read` skill is installed (look for its SKILL.md in the skills directories). Warn if missing, do not block:
 - `/read` missing -- Phase 1 fetch falls back to native `WebFetch` / `curl`; coverage on paywalled, JS-heavy, and Chinese-platform pages degrades.
-- `/write` missing -- Phase 5 AI-pattern stripping falls back to manual scan. Phases 1-4 are unaffected.
 
 ## Choose Mode
 
@@ -98,7 +97,7 @@ Pass the draft with a specific brief:
 
 Do not summarize sections the user has not written. Do not draft new sections from scratch. Edits only.
 
-Then strip AI patterns from the draft. If `/write` is installed, invoke it. If not, do it manually: scan for filler phrases, binary contrasts, dramatic fragmentation, and overused adverbs. Cut them without changing meaning.
+Then strip AI patterns from the draft: scan for filler phrases, binary contrasts, dramatic fragmentation, and overused adverbs. Cut them without changing meaning.
 
 ## Phase 6: Self-review and Publish Readiness
 

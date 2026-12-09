@@ -187,3 +187,5 @@ No longer shipped since 0.15.0
     plow-ahead, stay-within-limits, health, visual-recap,
     code-review-and-quality, code-simplification, documentation-and-adrs,
     performance-optimization
+  and since 0.16.0:
+    check, write
