@@ -267,7 +267,7 @@ specs/
    It finds `specs/<area>.md` by itself and checks that Modified, Removed and Renamed names exist there and Added names do not. Run it on a living spec the same way.
 3. **Commit on approval.** Commit the change file where it is. It is not moved or renamed.
 4. **Plan and build.** `/plan` writes `tasks.md` next to it, and `/build` ticks it.
-5. **Archive at ship.** After GO, `/ship` runs `archive.mjs`, which applies the deltas to `specs/<area>.md`, validates the result, and moves the change and its tasks file to `specs/changes/archive/<date>-<name>.md` and `<date>-<name>.tasks.md`. It changes nothing when anything fails. Never edit a living spec by hand where the archive should.
+5. **Archive at ship.** After GO, `/ship` runs `archive.mjs`, which applies the deltas to `specs/<area>.md`, validates the result, and moves the change and its tasks file to `specs/changes/archive/<date>-<name>.md` and `<date>-<name>.tasks.md`. It changes nothing when anything fails. Never edit a living spec by hand where the archive should. The archive moves requirements only: a prose line the change made untrue is corrected by hand in the same commit.
 
 `<skill dir>` is the base directory shown when this skill loads (for archive: `<skill dir>/scripts/archive.mjs specs/changes/<name>.md`).
 

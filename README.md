@@ -1,11 +1,16 @@
 # mzyx-skills
 
-A curated, trimmed mix of four upstream Claude Code skill libraries:
+Development skills for Claude Code. They take a change from a rough idea to a
+reviewed merge, and stop where a person has to decide: you approve the design,
+the spec and the plan, pick how the build runs, and give the go.
+
+The plugin is built from four upstream skill libraries, trimmed and rewired into
+one pipeline:
 [`superpowers`](https://github.com/obra/superpowers),
 [`agent-skills`](https://github.com/addyosmani/agent-skills),
 [`waza`](https://github.com/tw93/waza), and
-[`mattpocock/skills`](https://github.com/mattpocock/skills), assembled into one
-plugin tuned for daily engineering use.
+[`mattpocock/skills`](https://github.com/mattpocock/skills).
+`NOTICE` credits the source of each skill.
 
 ## Why
 
@@ -67,7 +72,7 @@ The two scripts are plain Node with no dependencies, in `skills/spec-driven-deve
 | `/brainstorm` | `mzyx-skills:brainstorming` | sp |
 | `/spec` | `mzyx-skills:brainstorming` (if fuzzy) → `mzyx-skills:spec-driven-development` | sp + as |
 | `/plan` | `mzyx-skills:writing-plans` (writes `specs/changes/<name>.tasks.md`) | sp |
-| `/build` | **Asks which mode first**, unless it was already chosen: parallel teammates / separate session / inline solo. Resumes at the first unticked task. Each mode pairs `mzyx-skills:test-driven-development` + `mzyx-skills:verification-before-completion` per task; the parallel mode layers `mzyx-skills:using-teams` on top. | sp + as |
+| `/build` | **Asks which mode first**, unless it was already chosen: parallel teammates / separate session / inline solo. Resumes at the first unticked task. Each mode pairs `mzyx-skills:test-driven-development` + `mzyx-skills:verification-before-completion` per task; the parallel mode starts teammates, and loads a `using-teams` skill when the session has one. | sp + as |
 | `/ship` | The pre-merge gate, inline with no subagents: one review of the diff (correctness, security, tests, docs) → `mzyx-skills:verification-before-completion` → plumb check when the repo uses plumb → spec coverage (evidence per changed requirement) → GO / NO-GO + rollback → archive the change, or append the gaps as tasks | inline + sp |
 
 Review, TDD, and simplification flow through skill auto-trigger on natural language ("review my changes", "write a failing test", "simplify this") — no wrapper commands needed.

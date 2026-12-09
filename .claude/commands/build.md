@@ -8,7 +8,7 @@ description: Execute tasks from the plan — always asks the user which executio
 
 | Option | When to pick | Skills invoked |
 | --- | --- | --- |
-| **(a) Parallel teammates** | Multiple independent tasks; want concurrent work; this session has the `using-teams` skill and `TeamCreate` available | `mzyx-skills:using-teams` → spawn teammates with `TeamCreate` → each teammate runs `mzyx-skills:subagent-driven-development` and `mzyx-skills:test-driven-development` per task → `mzyx-skills:verification-before-completion` before each task is marked done |
+| **(a) Parallel teammates** | Multiple independent tasks; want concurrent work; this session has `TeamCreate` available | a `using-teams` skill, when this session has one → spawn teammates with `TeamCreate` → each teammate runs `mzyx-skills:subagent-driven-development` and `mzyx-skills:test-driven-development` per task → `mzyx-skills:verification-before-completion` before each task is marked done |
 | **(b) Separate session (review checkpoints)** | Long horizon work; want explicit human checkpoints between phases; not running multiple agents in parallel | `mzyx-skills:executing-plans` → `mzyx-skills:test-driven-development` per task → `mzyx-skills:verification-before-completion` before each task is marked done |
 | **(c) Inline solo (this session, sequential)** | Short, well-scoped change; no parallelism needed | `mzyx-skills:test-driven-development` per task → `mzyx-skills:verification-before-completion` before each task is marked done |
 
@@ -30,8 +30,8 @@ For UI work in any mode, route the visual direction through `mzyx-skills:design`
 
 **Mode (a) specifics — parallel teammates:**
 
-- Before spawning anything, invoke `mzyx-skills:using-teams` for the team_name + name discipline, idle≠silence rule, and TaskList-as-handoff rule.
+- Before spawning anything, load a `using-teams` skill if this session has one. It is not part of this plugin. Without one, keep three rules: give every teammate a name, treat an idle teammate as waiting and not as finished, and hand work over through the task list.
 - If `TeamCreate` is unavailable, fall back to direct `Agent` tool dispatch — and warn the user that you've degraded from team mode.
 - Tasks must be genuinely independent. If they share state or have ordering, choose mode (b) or (c) instead.
 
-Next step in the flow: `/review` (or `mzyx-skills:check` for a lighter solo pass).
+Next step in the flow: `/ship` (or `mzyx-skills:check` for a lighter solo pass).

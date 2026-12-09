@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Script tests
+        run: node --test skills/spec-driven-development/scripts/*.test.mjs skills/pr-review/scripts/*.test.mjs
+      - name: Every skill a file names exists
+        run: |
+          for ref in $(grep -rhoE "mzyx-skills:[a-z-]+" skills .claude/commands agents docs README.md | sort -u); do
+            name=${ref#mzyx-skills:}
+            [ -d "skills/$name" ] || [ -f "agents/$name.md" ] || [ -f ".claude/commands/$name.md" ] || { echo "$ref names a skill or agent this plugin does not ship"; exit 1; }
+          done
