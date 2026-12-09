@@ -274,7 +274,6 @@ Done!
 
 **Required workflow skills:**
 - **mzyx-skills:writing-plans** - Creates the plan this skill executes
-- **mzyx-skills:code-review-and-quality** - Multi-axis review for reviewer subagents
 
 **Subagents should use:**
 - **mzyx-skills:test-driven-development** - Subagents follow TDD for each task

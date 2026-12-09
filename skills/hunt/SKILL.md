@@ -154,7 +154,7 @@ Regression guard:  [test file:line] or [none, reason]
 
 Status: **resolved**, **resolved with caveats** (state them), or **blocked** (state what is unknown).
 
-Before declaring done: re-run the feedback loop against the original (un-minimised) scenario, confirm the regression test passes, and grep the `[DEBUG-...]` prefix to prove every temporary instrument is gone. Then ask what would have prevented this bug. If the answer is architectural (no good test seam, tangled callers, hidden coupling), hand the specifics to `codebase-design`. Make that recommendation *after* the fix lands, when you know the most.
+Before declaring done: re-run the feedback loop against the original (un-minimised) scenario, confirm the regression test passes, and grep the `[DEBUG-...]` prefix to prove every temporary instrument is gone. Then ask what would have prevented this bug. If the answer is architectural (no good test seam, tangled callers, hidden coupling), name the specifics in the report. Make that recommendation *after* the fix lands, when you know the most.
 
 **Regression guard rule**: for any bug that recurred or was previously "fixed", the fix is not done until:
 1. A regression test exists that fails on the unfixed code and passes on the fixed code.

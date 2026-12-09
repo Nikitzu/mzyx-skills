@@ -1,7 +1,7 @@
 {
   "name": "mzyx-skills",
   "description": "Development skills for Claude Code: take a change from a rough idea to a reviewed merge, and stop where a person has to decide. Built on superpowers, agent-skills, waza and mattpocock/skills.",
-  "version": "0.14.4",
+  "version": "0.15.0",
   "author": {
     "name": "Nikitzu",
     "email": "nikita.zhuykov@proton.me"

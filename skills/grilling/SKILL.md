@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: "Relentless one-question-at-a-time interview that stress-tests a plan, decision, or idea until both sides share the same understanding. Use to sharpen thinking before committing. Not for producing the artifact itself (use brainstorming, think, or spec-driven-development)."
+description: "Relentless one-question-at-a-time interview that stress-tests a plan, decision, or idea until both sides share the same understanding. Use to sharpen thinking before committing. Not for producing the artifact itself (use brainstorming or spec-driven-development)."
 when_to_use: "grill me, stress-test this, poke holes in this, challenge my thinking, are you sure about this plan, interview me"
 
 metadata:

@@ -8,7 +8,7 @@ Use this template when dispatching a code quality reviewer subagent.
 
 ```
 Task tool (mzyx-skills:code-reviewer):
-  Audit the implementation against mzyx-skills:code-review-and-quality
+  Audit the implementation
   across correctness, readability, architecture, security, performance.
 
   WHAT_WAS_IMPLEMENTED: [from implementer's report]

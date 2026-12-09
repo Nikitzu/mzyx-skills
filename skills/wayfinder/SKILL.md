@@ -78,7 +78,7 @@ The answer is not part of the body. It is recorded on resolution. Assets created
 Every ticket is either **HITL** (human in the loop, worked *with* a human who speaks for themselves) or **AFK** (driven by the agent alone). A HITL ticket only resolves through that live exchange, and the agent never stands in for the human's side of it. A grilling agent that answers its own questions has broken this.
 
 - **research** (AFK): reading documentation, third-party APIs, or local knowledge to surface a fact a decision waits on. Resolved by a `learn` subagent, or `read` for a single source. Use when knowledge outside the working directory is required.
-- **prototype** (HITL): raise the fidelity of the discussion with a cheap, rough, concrete artifact to react to. Runs the `prototype` skill and links the result. Use when "how should it look" or "how should it behave" is the question.
+- **prototype** (HITL): raise the fidelity of the discussion with a cheap, rough, concrete artifact to react to. Build a throwaway prototype and link the result. Use when "how should it look" or "how should it behave" is the question.
 - **grilling** (HITL): conversation via the `grilling` skill, one question at a time. The default case.
 - **task** (HITL or AFK): manual work that must happen before a *decision* can be made. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. The one type that does rather than decides, and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can, otherwise it hands the human a precise checklist. The answer records what was done plus any facts later tickets depend on.
 

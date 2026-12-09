@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: "Explores user intent, requirements, and design alternatives before any creative work — features, components, behavior changes. Use first, before specs or code. Not for bug fixes (use hunt) or lightweight keep-or-kill value judgments (use think)."
+description: "Explores user intent, requirements, and design alternatives before any creative work — features, components, behavior changes. Use first, before specs or code. Not for bug fixes (use hunt)."
 ---
 
 # Brainstorming Ideas Into Designs

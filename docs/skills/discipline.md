@@ -10,7 +10,6 @@ These work without a command: name them, or let them trigger on what you say.
 
 | Skill | When |
 | --- | --- |
-| `think` | a rough idea that needs a decision-complete plan before code |
 | `hunt` | a bug: build a failing loop first, then hypothesise |
 | `check` | review a diff, then commit, release and push |
 | `design` | lock a UI direction, or fix a screenshot |

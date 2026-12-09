@@ -12,6 +12,8 @@ one pipeline:
 [`mattpocock/skills`](https://github.com/mattpocock/skills).
 `NOTICE` credits the source of each skill.
 
+0.15.0 removed 13 skills that were not being used. `NOTICE` lists them.
+
 ## Why
 
 Both upstreams are excellent, but installing both side by side produces heavy
@@ -23,20 +25,16 @@ Four-layer model:
 
 - **Process layer (superpowers).** How work flows. Brainstorm → plan →
   execute → verify → review → finish. Lifecycle scaffolding.
-- **Domain layer (agent-skills).** How to do the work in each phase. TDD,
-  debugging, simplification, performance, shipping. Content checklists.
-- **Discipline layer (waza).** Sharper opinions on think/design/check/hunt
-  plus standalone utilities for research (`/learn`), URL fetch (`/read`),
-  prose polish (`/write`), and config audit (`/health`). Eight skills, each
-  a single habit with a clear trigger.
+- **Domain layer (agent-skills).** How to do the work in each phase: TDD and
+  frontend engineering. Content checklists.
+- **Discipline layer (waza).** Sharper opinions on design, check and hunt,
+  plus standalone utilities for research (`learn`), URL fetch (`read`) and
+  prose polish (`write`). Six skills, each a single habit with a clear trigger.
 - **Design layer (mattpocock/skills).** Vocabulary and primitives for thinking
-  before building: `grilling` (one-question-at-a-time interview),
-  `codebase-design` (deep modules, seams, leverage), `prototype` (throwaway
-  code that answers one question), and `wayfinder` (charting work too big for
-  one session). Their sharpest ideas are also grafted into existing skills:
-  loop-before-hypothesis in `hunt`, the Fowler smell baseline and a separate
-  spec axis in `code-review-and-quality`, expand-migrate-contract in
-  `writing-plans`, the triage state machine in `check`, and skill design
+  before building: `grilling` (one-question-at-a-time interview) and
+  `wayfinder` (charting work too big for one session). Their sharpest ideas
+  are also grafted into existing skills: loop-before-hypothesis in `hunt`,
+  expand-migrate-contract in `writing-plans`, the triage state machine in `check`, and skill design
   theory in `writing-skills`.
 
 ## Slash command flow
@@ -75,15 +73,14 @@ The two scripts are plain Node with no dependencies, in `skills/spec-driven-deve
 | `/build` | **Asks which mode first**, unless it was already chosen: parallel teammates / separate session / inline solo. Resumes at the first unticked task. Each mode pairs `mzyx-skills:test-driven-development` + `mzyx-skills:verification-before-completion` per task; the parallel mode starts teammates, and loads a `using-teams` skill when the session has one. | sp + as |
 | `/ship` | The pre-merge gate, inline with no subagents: one review of the diff (correctness, security, tests, docs) → `mzyx-skills:verification-before-completion` → plumb check when the repo uses plumb → spec coverage (evidence per changed requirement) → GO / NO-GO + rollback → archive the change, or append the gaps as tasks | inline + sp |
 
-Review, TDD, and simplification flow through skill auto-trigger on natural language ("review my changes", "write a failing test", "simplify this") — no wrapper commands needed.
+Review, TDD, and simplification flow through skill auto-trigger on natural language ("review my changes", "write a failing test", "simplify this") - no wrapper commands needed.
 
 (`sp` = superpowers, `as` = agent-skills.)
 
-**Discipline-layer skills (waza)** ship without command stubs — invoke directly via the namespaced skill name or rely on auto-trigger:
+**Discipline-layer skills (waza)** ship without command stubs - invoke directly via the namespaced skill name or rely on auto-trigger:
 
 | Skill | When |
 | --- | --- |
-| `mzyx-skills:think` | rough idea → decision-complete plan before code |
 | `mzyx-skills:design` | UI direction-lock + screenshot iteration |
 | `mzyx-skills:color-rule` | derive a palette from one main colour with the golden ratio: accent, complementary tint and dark contrast |
 | `mzyx-skills:check` | solo diff review + verification, then commit, release and push (`/ship` is the gate before merge) |
@@ -91,20 +88,14 @@ Review, TDD, and simplification flow through skill auto-trigger on natural langu
 | `mzyx-skills:learn` | six-phase research → publish workflow |
 | `mzyx-skills:read` | fetch URL/PDF as clean Markdown |
 | `mzyx-skills:write` | strip AI-pattern prose |
-| `mzyx-skills:health` | Claude Code config-stack audit |
 
-**Review & orchestration skills (builder)** — also command-free, auto-triggered or invoked by name:
+**Review & orchestration skills (builder)** - also command-free, auto-triggered or invoked by name:
 
 | Skill | When |
 | --- | --- |
 | `mzyx-skills:pr-review` | one reviewer for the PRs waiting on you in the orgs you configure: approves clean ones, shows `file:line` comments in chat, optional scheduled loop (needs the GitHub CLI) |
-| `mzyx-skills:visual-recap` | turn a PR/branch/diff into a local interactive recap before line-by-line review |
-| `mzyx-skills:agent-watchdog` | audit another agent's session, PR, or branch against what was actually asked |
-| `mzyx-skills:plan-arbiter` | two or more competing plans exist → one decision memo and execution path |
-| `mzyx-skills:stay-within-limits` | pace multi-wave subagent work against the 5-hour and weekly usage windows |
-| `mzyx-skills:plow-ahead` | explicit autonomy override for unattended runs — type-only, never auto-fires |
 
-Skills also auto-trigger on natural language as in the original repos — e.g. saying "fix this bug" still fires `hunt`. Commands are explicit verbs for the structured pipeline, not the only entry point.
+Skills also auto-trigger on natural language as in the original repos - e.g. saying "fix this bug" still fires `hunt`. Commands are explicit verbs for the structured pipeline, not the only entry point.
 
 ## Lifecycle map
 
@@ -120,33 +111,20 @@ Skills also auto-trigger on natural language as in the original repos — e.g. s
 | Write code (logic / bug / change) | `test-driven-development`                | agent-skills  |
 | Hit a bug / unexpected error   | `hunt`                                      | waza          |
 | UI / frontend                  | `frontend-ui-engineering`                   | agent-skills  |
-| Refactor / clean up            | `code-simplification`                       | agent-skills  |
 | Pre-claim done                 | `verification-before-completion`            | superpowers   |
-| Self-review                    | `code-review-and-quality`                   | agent-skills  |
-| Perf concern                   | `performance-optimization`                  | agent-skills  |
-| Record decision                | `documentation-and-adrs`                    | agent-skills  |
 | Write / edit a skill           | `writing-skills`                            | superpowers   |
-| Plan / pressure-test design    | `think`                                     | waza          |
 | UI direction lock              | `design`                                    | waza          |
 | Solo review + verify           | `check`                                     | waza          |
 | Hypothesis-first debug         | `hunt`                                      | waza          |
 | Polish prose                   | `write`                                     | waza          |
 | Multi-source research          | `learn`                                     | waza          |
 | Fetch URL / PDF                | `read`                                      | waza          |
-| Audit Claude Code config       | `health`                                    | waza          |
 | Stress-test a decision         | `grilling`                                  | pocock        |
-| Shape a module / place a seam  | `codebase-design`                           | pocock        |
-| Answer a design question fast  | `prototype`                                 | pocock        |
 | Chart work bigger than one session | `wayfinder`                             | pocock        |
-| Review a large diff at altitude | `visual-recap`                          | builder       |
-| Audit another agent's run      | `agent-watchdog`                            | builder       |
-| Reconcile competing plans      | `plan-arbiter`                              | builder       |
-| Pace work against usage limits | `stay-within-limits`                        | builder       |
-| Run unattended, decide as you go | `plow-ahead`                           | builder       |
 
 ## Install
 
-### Recommended — install as a plugin
+### Recommended - install as a plugin
 
 This is the right install path. All skill cross-references in this repo use the `mzyx-skills:` prefix, which only resolves correctly when the plugin is loaded by name.
 
@@ -163,11 +141,11 @@ the older `nikitzu-skills` marketplace is retired.
 After install, skills appear as `mzyx-skills:brainstorming`, `mzyx-skills:test-driven-development`, etc. in the listing, and these slash commands become available:
 
 - Pipeline commands (sp/as): `/brainstorm` `/spec` `/plan` `/build` `/ship`
-- Discipline skills (wz): `mzyx-skills:think` · `design` · `check` · `hunt` · `write` · `learn` · `read` · `health` (no command stubs — invoke namespaced or rely on auto-trigger)
+- Discipline skills (wz): `mzyx-skills:design` · `check` · `hunt` · `write` · `learn` · `read` (no command stubs - invoke namespaced or rely on auto-trigger)
 
-### Alternative — symlink into `~/.claude/skills/`
+### Alternative - symlink into `~/.claude/skills/`
 
-Skills only, no commands. Bare names (no `mzyx-skills:` prefix) — cross-references inside skills will fail to resolve unless the prefix matches your install path, so prefer the plugin install above.
+Skills only, no commands. Bare names (no `mzyx-skills:` prefix) - cross-references inside skills will fail to resolve unless the prefix matches your install path, so prefer the plugin install above.
 
 ```bash
 git clone https://github.com/Nikitzu/mzyx-skills.git ~/Code/mzyx-skills
@@ -200,12 +178,12 @@ git checkout upstream-agent-skills/main -- skills/test-driven-development/SKILL.
 Cherry-pick over merge. A merge would drag in the skills and behaviours
 explicitly removed here.
 
-**Waza re-strip on update.** After cherry-picking from `upstream-waza`, re-run the strip pass to remove the 🥷 emoji preamble and Chinese trigger phrases before committing — the original waza skills carry both, and they have no purpose in this fork.
+**Waza re-strip on update.** After cherry-picking from `upstream-waza`, re-run the strip pass to remove the 🥷 emoji preamble and Chinese trigger phrases before committing - the original waza skills carry both, and they have no purpose in this fork.
 
-## Excluded — and why
+## Excluded - and why
 
 See `NOTICE` for the full exclusion list.
 
 ## License
 
-MIT — see `LICENSE`. All upstream attributions preserved.
+MIT - see `LICENSE`. All upstream attributions preserved.

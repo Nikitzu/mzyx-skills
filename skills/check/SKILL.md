@@ -1,6 +1,6 @@
 ---
 name: check
-description: "Review-and-ship workhorse: reviews a diff, auto-fixes safe issues, then drives the approved commit, tag, release, publish, push, and issue/PR triage. Use before merging or shipping, or to triage issues/PRs. Not for review-only assessment without acting (use code-review-and-quality), exploring ideas, or debugging."
+description: "Review-and-ship workhorse: reviews a diff, auto-fixes safe issues, then drives the approved commit, tag, release, publish, push, and issue/PR triage. Use before merging or shipping, or to triage issues/PRs. Not for review-only assessment without acting, exploring ideas, or debugging."
 when_to_use: "review then ship, release, publish, push, release reaction, GitHub reaction, close issue, issue triage, before merge, before release, ship if green"
 
 metadata:
@@ -16,7 +16,7 @@ Read the diff, find the problems, fix what can be fixed safely, ask about the re
 
 ## Plan Execution Mode
 
-Activate when the user's message starts with "Implement the following plan", followed by a plan body, or links to a `/think` output.
+Activate when the user's message starts with "Implement the following plan", followed by a plan body.
 
 In this mode, do not run a code review. Instead:
 

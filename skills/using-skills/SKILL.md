@@ -116,20 +116,17 @@ The structured lifecycle:
 - **build** — execute: `subagent-driven-development` (in-session parallel) or `executing-plans` (separate session, checkpoints); `test-driven-development` per task; `verification-before-completion` before done.
 - **check** / **ship** — review-and-act-and-ship; GO/NO-GO.
 
-Two entry points sit outside the pipeline. **wayfinder** takes work too large for one session and charts it as decision tickets, feeding `/plan` once the way is clear. **grilling** is the interview primitive that `brainstorming`, `think`, and `wayfinder` reach for when a decision needs stress-testing.
+Two entry points sit outside the pipeline. **wayfinder** takes work too large for one session and charts it as decision tickets, feeding `/plan` once the way is clear. **grilling** is the interview primitive that `brainstorming` and `wayfinder` reach for when a decision needs stress-testing.
 
-**User-invoked only** (the agent will not fire these, so type them): `wayfinder`, `health`, `write`.
+**User-invoked only** (the agent will not fire these, so type them): `wayfinder`, `write`.
 
 When two skills compete, pick by boundary:
 
 | Need | Use | Not |
 |---|---|---|
 | Find a bug / failure root cause | `hunt` | code review |
-| Multi-axis review, no shipping | `code-review-and-quality` | `check` |
-| Review then commit / release / triage | `check` | `code-review-and-quality` |
-| Refactor for clarity, behavior unchanged | `code-simplification` | `code-review-and-quality` |
-| Full feature design | `brainstorming` | `think` |
-| Lightweight keep-or-kill / value judgment | `think` | `brainstorming` |
+| Review then commit / release / triage | `check` | `hunt` |
+| Full feature design | `brainstorming` | `writing-plans` |
 | Ambiguous feature, pin the *what* | `spec-driven-development` | `writing-plans` |
 | Clear multi-step change, sequence it | `writing-plans` | `spec-driven-development` |
 | Visual / aesthetic UI, screenshot iteration | `design` | `frontend-ui-engineering` |
@@ -137,8 +134,6 @@ When two skills compete, pick by boundary:
 | Fetch one URL / PDF | `read` | `learn` |
 | Multi-source research workflow | `learn` | `read` |
 | Stress-test a plan by interview | `grilling` | `brainstorming` |
-| Shape a module interface / place a seam | `codebase-design` | `code-simplification` |
-| Answer a design question with throwaway code | `prototype` | `frontend-ui-engineering` |
 | Chart work too big for one session | `wayfinder` | `writing-plans` |
 
 ## Skill Types

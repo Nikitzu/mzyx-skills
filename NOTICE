@@ -122,7 +122,7 @@ Commands and agents:
   rewritten to the mzyx-skills: namespace.
 
   One new command is original to this repository:
-    /brainstorm  — wraps brainstorming as a verb in the pipeline
+    /brainstorm  - wraps brainstorming as a verb in the pipeline
 
   Waza skills are imported without command stubs to avoid listing
   duplicates (a stub named the same as a skill would surface twice).
@@ -177,3 +177,13 @@ Skill body edits:
   systematic-debugging reference now targets debugging-and-error-recovery,
   and the upstream TDD reference now targets test-driven-development),
   the reference was retargeted to the retained skill.
+
+No longer shipped since 0.15.0
+
+  These skills were removed from the plugin because they were not being
+  used. Their upstream credit above stays as the record of where the earlier
+  releases took them from:
+    think, prototype, codebase-design, plan-arbiter, agent-watchdog,
+    plow-ahead, stay-within-limits, health, visual-recap,
+    code-review-and-quality, code-simplification, documentation-and-adrs,
+    performance-optimization

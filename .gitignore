@@ -13,3 +13,4 @@
 tasks/
 specs/changes/*.tasks.md
 specs/changes/*/tasks.md
+evals/results/
