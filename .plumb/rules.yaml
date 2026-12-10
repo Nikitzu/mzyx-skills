@@ -1,7 +1,9 @@
+# Solo repository: one developer. Claims cover the whole change, so plumb asks
+# for no approval; the owner's go is given in chat. Add "sensitive" paths back
+# when a second developer joins.
 decisions:
   cmd: [metalmind, decide, check]
   timeout: 3m
-sensitive: [".github/workflows/**", "skills/*/scripts/**"]
 verifiers:
   script-tests:
     cmd: [sh, -c, "node --test skills/spec-driven-development/scripts/*.test.mjs skills/pr-review/scripts/*.test.mjs"]
