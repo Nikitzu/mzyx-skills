@@ -1,0 +1,14 @@
+decisions:
+  cmd: [metalmind, decide, check]
+  timeout: 3m
+sensitive: [".github/workflows/**", "skills/*/scripts/**"]
+verifiers:
+  script-tests:
+    cmd: [sh, -c, "node --test skills/spec-driven-development/scripts/*.test.mjs skills/pr-review/scripts/*.test.mjs"]
+    kind: exit-code
+  skill-size:
+    cmd: [sh, -c, 'for f in skills/*/SKILL.md; do [ "$(wc -c < "$f")" -lt 20000 ] || exit 1; done']
+    kind: exit-code
+  skill-refs:
+    cmd: [sh, -c, 'for ref in $(grep -rhoE "mzyx-skills:[a-z-]+" skills .claude/commands agents docs README.md | sort -u); do name=${ref#mzyx-skills:}; [ -d "skills/$name" ] || [ -f "agents/$name.md" ] || [ -f ".claude/commands/$name.md" ] || exit 1; done']
+    kind: exit-code
