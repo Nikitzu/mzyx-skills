@@ -60,8 +60,7 @@ Ask a question only when the answer would change what gets built and neither the
 
 **Ground to cover.** Territory, not a script, and never read out as a list: what kind of thing this is and what makes it special; why now, and what success looks like; goals, non-goals and anti-goals (what would make it a failure even if it works); what they have seen elsewhere and loved or hated; what exists now and what they tried; the details they care about.
 
-**Scope.** If the request describes several independent subsystems, say so at once and help split it: what the pieces are, how they relate, what order. Brainstorm the first piece; each gets its own spec, plan and build. Work too large for one session goes to `/mzyx-skills:wayfinder`.
-
+**Scope.** If the request describes several independent subsystems, say so at once and help split it: what the pieces are, how they relate, what order. Brainstorm the first piece; each gets its own spec, plan and build.
 ## Play it back
 
 As soon as you understand one part well enough to describe it, describe it back in 200 to 300 words, then return to questions about the next part. Playback and questions alternate through the conversation. Only what they said goes in as theirs; anything you filled in goes in as your proposal, with your reason. End each chunk by asking what is wrong or missing.

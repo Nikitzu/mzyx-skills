@@ -12,7 +12,7 @@ one pipeline:
 [`mattpocock/skills`](https://github.com/mattpocock/skills).
 `NOTICE` credits the source of each skill.
 
-0.15.0 and 0.16.0 removed 15 skills that were not being used. `NOTICE` lists them.
+0.15.0, 0.16.0 and 0.17.0 removed 19 skills that were not being used. `NOTICE` lists them.
 
 ## Why
 
@@ -27,15 +27,13 @@ Four-layer model:
   execute → verify → review → finish. Lifecycle scaffolding.
 - **Domain layer (agent-skills).** How to do the work in each phase: TDD and
   frontend engineering. Content checklists.
-- **Discipline layer (waza).** Sharper opinions on design and hunt, plus
-  standalone utilities for research (`learn`) and URL fetch (`read`). Four
-  skills, each a single habit with a clear trigger.
-- **Design layer (mattpocock/skills).** Vocabulary and primitives for thinking
-  before building: `grilling` (one-question-at-a-time interview) and
-  `wayfinder` (charting work too big for one session). Their sharpest ideas
-  are also grafted into existing skills: loop-before-hypothesis in `hunt`,
-  expand-migrate-contract in `writing-plans`, and skill design theory in
-  `writing-skills`.
+- **Discipline layer (waza).** Sharper opinions on design and hunt, plus a
+  standalone utility for URL fetch (`read`). Each is a single habit with a
+  clear trigger.
+- **Design layer (mattpocock/skills).** No skill of its own any more. Its
+  sharpest ideas are grafted into existing skills: loop-before-hypothesis in
+  `hunt`, expand-migrate-contract in `writing-plans`, and skill design theory
+  in `writing-skills`.
 
 ## Slash command flow
 
@@ -84,7 +82,6 @@ Review, TDD, and simplification flow through skill auto-trigger on natural langu
 | `mzyx-skills:design` | UI direction-lock + screenshot iteration |
 | `mzyx-skills:color-rule` | derive a palette from one main colour with the golden ratio: accent, complementary tint and dark contrast |
 | `mzyx-skills:hunt` | hypothesis-first root-cause debugging |
-| `mzyx-skills:learn` | six-phase research → publish workflow |
 | `mzyx-skills:read` | fetch URL/PDF as clean Markdown |
 
 **Review & orchestration skills (builder)** - also command-free, auto-triggered or invoked by name:
@@ -104,7 +101,6 @@ Skills also auto-trigger on natural language as in the original repos - e.g. say
 | Show mockups or diagrams       | `visual-companion`                          | superpowers   |
 | Spec (multi-file, ambiguous)   | `spec-driven-development`                   | agent-skills  |
 | Plan (clear-enough)            | `writing-plans`                             | superpowers   |
-| Implement (this session)       | `subagent-driven-development`               | superpowers   |
 | Implement (separate session)   | `executing-plans`                           | superpowers   |
 | Write code (logic / bug / change) | `test-driven-development`                | agent-skills  |
 | Hit a bug / unexpected error   | `hunt`                                      | waza          |
@@ -113,10 +109,7 @@ Skills also auto-trigger on natural language as in the original repos - e.g. say
 | Write / edit a skill           | `writing-skills`                            | superpowers   |
 | UI direction lock              | `design`                                    | waza          |
 | Hypothesis-first debug         | `hunt`                                      | waza          |
-| Multi-source research          | `learn`                                     | waza          |
 | Fetch URL / PDF                | `read`                                      | waza          |
-| Stress-test a decision         | `grilling`                                  | pocock        |
-| Chart work bigger than one session | `wayfinder`                             | pocock        |
 
 ## Install
 
@@ -137,7 +130,7 @@ the older `nikitzu-skills` marketplace is retired.
 After install, skills appear as `mzyx-skills:brainstorming`, `mzyx-skills:test-driven-development`, etc. in the listing, and these slash commands become available:
 
 - Pipeline commands (sp/as): `/brainstorm` `/spec` `/plan` `/build` `/ship`
-- Discipline skills (wz): `mzyx-skills:design` · `hunt` · `learn` · `read` (no command stubs - invoke namespaced or rely on auto-trigger)
+- Discipline skills (wz): `mzyx-skills:design` · `hunt` · `read` (no command stubs - invoke namespaced or rely on auto-trigger)
 
 ### Alternative - symlink into `~/.claude/skills/`
 

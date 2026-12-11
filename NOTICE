@@ -200,20 +200,21 @@ Upstream re-sync, 0.16.1 (9 December 2026)
   "yes accepts the recommendation" and done rules in grilling (mattpocock).
   The larger upstream rewrites were not taken.
 
-Upstream re-sync, 0.17.0 (11 December 2026)
+Upstream re-sync and removals, 0.17.0 (11 December 2026)
 
-  Compared against superpowers v7.0.2, agent-skills 0.6.19, waza at cf99ad7
-  and mattpocock/skills at de544d8. Taken, adapted to this plugin's pipeline:
-  brainstorming's "what do you actually know", look before you ask, open
-  questions before options, playback and approaches in a message of their own
-  (superpowers); hunt's scope sweep, runtime evidence, report-only diagnosis
-  and the failure-patterns reference (waza); learn's done-when and hard rules
-  (waza); writing-plans' task right-sizing and the check for what the spec is
-  silent on, and executing-plans' completion contract (superpowers);
-  wayfinder's ticket size and label rule (mattpocock); and the stop after
-  writing a spec (agent-skills).
+  Compared against superpowers v7.0.2, agent-skills 0.6.19 and waza at
+  cf99ad7. Taken, adapted to this plugin's pipeline: brainstorming's "what
+  do you actually know", look before you ask, open questions before options,
+  playback and approaches in a message of their own (superpowers); hunt's
+  scope sweep, runtime evidence, report-only diagnosis and the
+  failure-patterns reference (waza); writing-plans' task right-sizing and
+  the check for what the spec is silent on, and executing-plans' completion
+  contract (superpowers); and the stop after writing a spec (agent-skills).
   Not taken: the builder-check subagent and the offer step for the visual
   companion in brainstorming, the worktree and ledger scripts of
-  subagent-driven-development and executing-plans, grilling in rounds,
-  the tracker abstraction in wayfinder, and agent-skills' capability map,
-  which this plugin's change files and wayfinder already cover.
+  executing-plans, and agent-skills' capability map.
+
+  Removed in 0.17.0, because none was loaded in 90 days of sessions:
+    learn, wayfinder, grilling, subagent-driven-development
+  /build keeps its three modes; in the parallel mode each teammate now runs
+  test-driven-development per task directly.

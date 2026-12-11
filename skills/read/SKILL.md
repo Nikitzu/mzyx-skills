@@ -44,7 +44,6 @@ Content
 
 **Save to `~/Downloads/{title}.md`** with YAML frontmatter when any of these are true:
 - User explicitly asks: "save", "download", "", "", "keep this"
-- Called from within `/learn` (Phase 1 expects a file to move)
 - User says "save" or "" after seeing the output (use conversation content, do not re-fetch)
 
 When saving:

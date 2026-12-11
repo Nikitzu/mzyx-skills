@@ -19,15 +19,15 @@ This is not negotiable. This is not optional. You cannot rationalize your way ou
 
 Superpowers skills override default system prompt behavior, but **user instructions always take precedence**:
 
-1. **User's explicit instructions** (CLAUDE.md, GEMINI.md, AGENTS.md, direct requests) — highest priority
-2. **Superpowers skills** — override default system behavior where they conflict
-3. **Default system prompt** — lowest priority
+1. **User's explicit instructions** (CLAUDE.md, GEMINI.md, AGENTS.md, direct requests): highest priority
+2. **Superpowers skills**: override default system behavior where they conflict
+3. **Default system prompt**: lowest priority
 
 If CLAUDE.md, GEMINI.md, or AGENTS.md says "don't use TDD" and a skill says "always use TDD," follow the user's instructions. The user is in control.
 
 ## How to Access Skills
 
-**In Claude Code:** Use the `Skill` tool. When you invoke a skill, its content is loaded and presented to you—follow it directly. Never use the Read tool on skill files.
+**In Claude Code:** Use the `Skill` tool. When you invoke a skill, its content is loaded and presented to you:follow it directly. Never use the Read tool on skill files.
 
 **In Copilot CLI:** Use the `skill` tool. Skills are auto-discovered from installed plugins. The `skill` tool works the same as Claude Code's `Skill` tool.
 
@@ -77,7 +77,7 @@ digraph skill_flow {
 
 ## Red Flags
 
-These thoughts mean STOP—you're rationalizing:
+These thoughts mean STOP:you're rationalizing:
 
 | Thought | Reality |
 |---------|---------|
@@ -110,15 +110,11 @@ The structured lifecycle:
 
 `/brainstorm` → `/spec` → `/plan` → `/build` → `/ship`
 
-- **brainstorming** — explore intent and design alternatives. First, before specs or code.
-- **spec-driven-development** (`/spec`) — multi-file or ambiguous features; pin the *what* before the *how*.
-- **writing-plans** (`/plan`) — clear-enough change; sequence into verifiable tasks.
-- **build** — execute: `subagent-driven-development` (in-session parallel) or `executing-plans` (separate session, checkpoints); `test-driven-development` per task; `verification-before-completion` before done.
+- **brainstorming**: explore intent and design alternatives. First, before specs or code.
+- **spec-driven-development** (`/spec`): multi-file or ambiguous features; pin the *what* before the *how*.
+- **writing-plans** (`/plan`): clear-enough change; sequence into verifiable tasks.
+- **build**: execute: `executing-plans` (separate session, checkpoints), parallel teammates, or inline in this session; `test-driven-development` per task; `verification-before-completion` before done.
 - **ship**: the gate before merge; GO/NO-GO.
-
-Two entry points sit outside the pipeline. **wayfinder** takes work too large for one session and charts it as decision tickets, feeding `/plan` once the way is clear. **grilling** is the interview primitive that `brainstorming` and `wayfinder` reach for when a decision needs stress-testing.
-
-**User-invoked only** (the agent will not fire these, so type them): `wayfinder`.
 
 When two skills compete, pick by boundary:
 
@@ -130,10 +126,6 @@ When two skills compete, pick by boundary:
 | Clear multi-step change, sequence it | `writing-plans` | `spec-driven-development` |
 | Visual / aesthetic UI, screenshot iteration | `design` | `frontend-ui-engineering` |
 | UI structure / state / behavior engineering | `frontend-ui-engineering` | `design` |
-| Fetch one URL / PDF | `read` | `learn` |
-| Multi-source research workflow | `learn` | `read` |
-| Stress-test a plan by interview | `grilling` | `brainstorming` |
-| Chart work too big for one session | `wayfinder` | `writing-plans` |
 
 ## Skill Types
 

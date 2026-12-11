@@ -48,7 +48,6 @@ skills/spec-driven-development/scripts/archive.mjs
 skills/spec-driven-development/scripts/*.test.mjs
 skills/writing-plans/SKILL.md                    tasks.md format
 skills/executing-plans/SKILL.md                  reads and ticks tasks.md
-skills/subagent-driven-development/SKILL.md      reads and ticks tasks.md
 .claude/commands/{spec,plan,build,ship}.md
 .claude-plugin/plugin.json                       0.8.0
 README.md
