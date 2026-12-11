@@ -14,6 +14,8 @@ Collect, organize, translate, explain, structure. Support the user's thinking; d
 
 **Boundary**: single URL that only needs fetching belongs in `/read`. A single URL that needs summary or analysis can use `/read` as the fetch step, but the final answer should satisfy the user's requested summary or analysis. `/learn` is for multi-source research that produces a new structured output.
 
+**Done when**: primary sources are collected or supplied, contradictions are handled in the open, and the final structure teaches the topic without hiding uncertainty.
+
 ## Pre-check
 
 Check whether the `/read` skill is installed (look for its SKILL.md in the skills directories). Warn if missing, do not block:
@@ -106,6 +108,12 @@ The user reads the entire article linearly before publishing. Not with AI. Mark 
 When it reads clean from start to finish, the draft is ready for the user to publish.
 
 **After the user confirms the article is ready to publish, stop.** Do not upload, post, distribute, or perform any publish action unless explicitly asked.
+
+## Hard Rules
+
+- **No Phase 4 before the outline is solid**, with a source behind every section.
+- **Contradictions stay visible.** When two sources contradict on a fact, note both positions and the evidence each gives. Never pick one silently.
+- **Stop at publish confirmation.** After the user confirms the article is ready, do not upload, post, distribute or take any publish action unless explicitly asked.
 
 ## Gotchas
 

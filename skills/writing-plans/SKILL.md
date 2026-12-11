@@ -46,7 +46,7 @@ When even the batches cannot stay green alone, keep the sequence but let them sh
 
 ## Task Granularity
 
-Each task is one vertical slice that a fresh session can finish, test and commit on its own. `/build` runs TDD and verification inside every task, so the plan does not spell out red, green and commit steps.
+Each task is one vertical slice that a fresh session can finish, test and commit on its own. Draw the boundary where a reviewer could reject one task while approving its neighbour: fold setup, configuration, scaffolding and documentation into the task whose deliverable needs them, and do not give them tasks of their own. `/build` runs TDD and verification inside every task, so the plan does not spell out red, green and commit steps.
 
 ## Plan Header
 
@@ -105,9 +105,11 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 
 Put both lists in the message that presents the plan, and write "none" for an empty one. A requirement with no task gets a task. A task with no requirement is scope creep or a missing requirement: drop the task, or propose the requirement to the person. Never edit the change to fit the plan.
 
-**2. Placeholder scan:** Search your plan for red flags — any of the patterns from the "No Placeholders" section above. Fix them.
+**2. What the spec is silent on:** With the change in front of you, list up to five inputs or conditions that the spec implies but no task's test exercises, most likely first: the empty case, the second run, the oversized input, the missing permission. Name each input and the behaviour a reasonable person would expect. The spec says what the software must do, not everything it will meet, and its silence on an input is not permission for that input to break the program. Add the test for each to the task that owns the code, or put it to the person if the expected behaviour is a decision.
 
-**3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
+**3. Placeholder scan:** Search your plan for red flags — any of the patterns from the "No Placeholders" section above. Fix them.
+
+**4. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
 
 Fix placeholder and type issues inline. No need to re-review, just fix and move on.
 

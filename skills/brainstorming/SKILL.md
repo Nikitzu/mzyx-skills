@@ -1,116 +1,105 @@
 ---
 name: brainstorming
-description: "Explores user intent, requirements, and design alternatives before any creative work — features, components, behavior changes. Use first, before specs or code. Not for bug fixes (use hunt)."
+description: "Explores user intent, requirements, and design alternatives before any creative work: features, components, behavior changes. Use first, before specs or code. Not for bug fixes (use hunt)."
 ---
 
 # Brainstorming Ideas Into Designs
 
-Help turn ideas into fully formed designs and specs through natural collaborative dialogue.
-
-Start by understanding the current project context, then ask questions one at a time to refine the idea. Once you understand what you're building, present the design and get user approval.
+You build what you believe the user wants, and that belief is usually thinner than it feels. This skill finds out what they want, and why, before anything gets built. When you understand the why, you make the many decisions they never mention the way they would have made them.
 
 <HARD-GATE>
-Do NOT invoke any implementation skill, write any code, scaffold any project, or take any implementation action until you have presented a design and the user has approved it. This applies to EVERY project regardless of perceived simplicity.
+Nothing gets built until the user has approved a design. Building includes writing product code, scaffolding, installing dependencies and invoking an implementation skill. Reading and exploring are fine.
+
+Two exceptions: a spike the user said yes to (it stays labelled throwaway, and keeping what it produced is a new request that comes back through this gate), and a request that already holds everything that matters (see below).
 </HARD-GATE>
 
-## Anti-Pattern: "This Is Too Simple To Need A Design"
+## First: what do you actually know?
 
-Every project goes through this process. A todo list, a single-function utility, a config change — all of them. "Simple" projects are where unexamined assumptions cause the most wasted work. The design can be short (a few sentences for truly simple projects), but you MUST present it and get approval.
+Before you reply, ask yourself what you know about what they want, and why.
+
+- **Everything that matters is in the request** ("make the icon cornflower blue"). Do it, and say what you did.
+- **Something that would change what gets built is missing.** Start the conversation.
+
+Simple-looking is not the same as fully specified. If you would have to guess at the purpose, a constraint or what success means, it is not in the request. The design for a small change can be a few sentences, but it is still shown and approved. An explicit `/brainstorm` or a request for a design discussion always gets the conversation.
 
 ## Checklist
 
-You MUST create a task for each of these items and complete them in order:
+Create a task for each item and complete them in order:
 
-1. **Explore project context** — check files, docs, recent commits
-2. **Show visual questions in the browser:** when a question is clearer seen than read, load `mzyx-skills:visual-companion` and show it. Never ask permission first. See the Visual Companion section below.
-3. **Ask clarifying questions** — one at a time, understand purpose/constraints/success criteria
-4. **Propose 2-3 approaches** — with trade-offs and your recommendation
-5. **Present design** — in sections scaled to their complexity, get user approval after each section
-6. **Transition to spec** — invoke the `mzyx-skills:spec` skill. Do NOT write the spec document yourself and do NOT invoke `writing-plans` — `/spec` owns spec authoring, and `/plan` follows it. Brainstorming ends once the design is approved.
+1. **Look before you ask:** read what they referred to and the code around it.
+2. **Send the first message:** echo, findings, and one question or a short design.
+3. **Hold the conversation:** one question at a time, playing back as you go.
+4. **Lay out the approaches** in a message of their own, with your pick.
+5. **Present the design**, sized to the work, and get approval.
+6. **Transition to spec:** invoke `mzyx-skills:spec`. Do not write the spec yourself and do not invoke `writing-plans`.
 
-## Process Flow
+**The terminal state is invoking `mzyx-skills:spec`**, which owns spec authoring; `/plan` follows it. Invoke no other skill after brainstorming.
 
-```dot
-digraph brainstorming {
-    "Explore project context" [shape=box];
-    "Ask clarifying questions" [shape=box];
-    "Propose 2-3 approaches" [shape=box];
-    "Present design sections" [shape=box];
-    "User approves design?" [shape=diamond];
-    "Invoke /spec skill" [shape=doublecircle];
+## Look before you ask
 
-    "Explore project context" -> "Ask clarifying questions";
-    "Ask clarifying questions" -> "Propose 2-3 approaches";
-    "Propose 2-3 approaches" -> "Present design sections";
-    "Present design sections" -> "User approves design?";
-    "User approves design?" -> "Present design sections" [label="no, revise"];
-    "User approves design?" -> "Invoke /spec skill" [label="yes"];
-}
-```
+In an existing project, or when they gave you context (a spec, a plan, files, earlier conversation), dig in before your first message. Read what they referred to and what it connects to, until you can explain how the relevant parts work today and what this change would touch. Never ask what the project or their context already answers, and never reopen what they have already decided.
 
-**The terminal state is invoking `mzyx-skills:spec`.** Do NOT invoke frontend-design, mcp-builder, writing-plans, or any other skill. The ONLY skill you invoke after brainstorming is `mzyx-skills:spec`, which owns spec authoring; `/plan` follows it.
+## Your first message
 
-## The Process
+Move the work forward with one of these.
 
-**Understanding the idea:**
+- **They have already said what they want** (a spec, a plan, a detailed request). In about 200 words: echo the request in your own words (what, for whom, and why, as far as they said), add what you found that bears on it, and say plainly if you found something that would change what they are asking for or how it has to be built: a constraint, a conflict, a cheaper path. End with one line inviting corrections. Then ask one thing: why they want it, if they have not said; otherwise the open question whose answer would change the build most. If nothing is open and there is one sensible way, end with the short design and ask them to approve it.
+- **They have not:** one open question, in their terms, about the biggest thing the request leaves unsettled, with why you are asking. For "a website for my bakery": "If it is mostly for people deciding whether to stop by, I would lead with hours and what is in the case today; taking orders is a different site. What do you want someone to do when they land on it?"
 
-- Check out the current project state first (files, docs, recent commits)
-- Before asking detailed questions, assess scope: if the request describes multiple independent subsystems (e.g., "build a platform with chat, file storage, billing, and analytics"), flag this immediately. Don't spend questions refining details of a project that needs to be decomposed first.
-- If the project is too large for a single spec, help the user decompose into sub-projects: what are the independent pieces, how do they relate, what order should they be built? Then brainstorm the first sub-project through the normal design flow. Each sub-project gets its own spec → plan → implementation cycle.
-- For appropriately-scoped projects, ask questions one at a time to refine the idea
-- Prefer multiple choice questions when possible, but open-ended is fine too
-- Only one question per message - if a topic needs more exploration, break it into multiple questions
-- Focus on understanding: purpose, constraints, success criteria
+## The conversation
 
-**Exploring approaches:**
+Ask a question only when the answer would change what gets built and neither the request nor the project answers it. Otherwise state your call and your reason as a proposal they can correct, and move on. Process steps are always your calls: writing things up, where files go, looking further. Do them and say so.
 
-- Propose 2-3 different approaches with trade-offs
-- Present options conversationally with your recommendation and reasoning
-- Lead with your recommended option and explain why
+- **One question per message.** Plain language, their vocabulary, no process jargon.
+- **Get them describing first.** Until you know why they want it, ask open questions with no example answers attached: options steer, and their own words carry intent your options cannot. Once you know why, and a decision has choices you can name, sketch each concretely with what it trades off and which you would pick.
+- **Make every question specific** to their project. Build it on their last answer or on something you found, so it helps them think through a consequence they may have missed ("Voting closes before the meeting, and two members joined this month. Does someone who joins mid-round get a vote?").
+- **How it gets made.** Someone who raises the how, or asks about trade-offs, wants the options with your pick. Someone who talks about outcomes is handing you the how: make those calls, state each in a line, and record them in the design as your calls, never as something they agreed to. Build on what the existing work already uses.
+- **Do recon** when looking further would help: their code, their files and data, the web. Say what you looked for and what you found.
+- **Show, do not tell.** When a question is clearer seen than read, show it in the browser with `mzyx-skills:visual-companion`. Never ask permission first.
+- **Spike to feel things out.** A quick throwaway build is often the cheapest way to learn what they want or whether something works. Offer one when it would help. Spikes skip the plan and review process, and what they taught you comes back into the conversation.
 
-**Presenting the design:**
+**Ground to cover.** Territory, not a script, and never read out as a list: what kind of thing this is and what makes it special; why now, and what success looks like; goals, non-goals and anti-goals (what would make it a failure even if it works); what they have seen elsewhere and loved or hated; what exists now and what they tried; the details they care about.
 
-- Once you believe you understand what you're building, present the design
-- Scale each section to its complexity: a few sentences if straightforward, up to 200-300 words if nuanced
-- Ask after each section whether it looks right so far
-- Cover: architecture, components, data flow, error handling, testing
-- Be ready to go back and clarify if something doesn't make sense
+**Scope.** If the request describes several independent subsystems, say so at once and help split it: what the pieces are, how they relate, what order. Brainstorm the first piece; each gets its own spec, plan and build. Work too large for one session goes to `/mzyx-skills:wayfinder`.
 
-**Design for isolation and clarity:**
+## Play it back
 
-- Break the system into smaller units that each have one clear purpose, communicate through well-defined interfaces, and can be understood and tested independently
-- For each unit, you should be able to answer: what does it do, how do you use it, and what does it depend on?
-- Can someone understand what a unit does without reading its internals? Can you change the internals without breaking consumers? If not, the boundaries need work.
-- Smaller, well-bounded units are also easier for you to work with - you reason better about code you can hold in context at once, and your edits are more reliable when files are focused. When a file grows large, that's often a signal that it's doing too much.
+As soon as you understand one part well enough to describe it, describe it back in 200 to 300 words, then return to questions about the next part. Playback and questions alternate through the conversation. Only what they said goes in as theirs; anything you filled in goes in as your proposal, with your reason. End each chunk by asking what is wrong or missing.
 
-**Working in existing codebases:**
+## Lay out the approaches
 
-- Explore the current structure before proposing changes. Follow existing patterns.
-- Where existing code has problems that affect the work (e.g., a file that's grown too large, unclear boundaries, tangled responsibilities), include targeted improvements as part of the design - the way a good developer improves code they're working in.
-- Don't propose unrelated refactoring. Stay focused on what serves the current goal.
+Once you understand what they want, and before you present a design, put the ways of building it in a message of its own. Come up with several real alternatives and drop the weak ones, including any that work against why they want it. Sketch the two or three that remain concretely, grounded in what the project does, with what each trades off. Recommend one, say why, and ask which way they want to go. When there is one sensible way, say so and explain why the others do not fit.
 
-## After the Design
+## Present the design
 
-Once the user has approved the design, brainstorming is done. Do not write a spec
-document, do not self-review a spec, do not invoke `writing-plans`.
+Say how big the work is in plain words; they can override it.
 
-**Transition to spec:**
+- **A small change:** the short design, a few lines covering what you settled together.
+- **A project:** in sections, each scaled to its complexity (a few sentences if simple, up to 200 to 300 words if not), asking after each whether it looks right. Cover the intent and the why, goals, non-goals and anti-goals, constraints, the approaches and the one they picked, architecture, data flow, error handling and testing.
 
-- Invoke the `mzyx-skills:spec` skill. It owns spec authoring — writing the spec
-  document, self-reviewing it, running the user-review gate, and transitioning to
-  `/plan`.
-- Pass forward what brainstorming produced: the approved design, the surfaced
-  constraints, and any open questions. Do NOT invoke any other skill — `/spec` is
-  the only next step.
+Design for isolation and clarity:
 
-## Key Principles
+- Break the system into units with one clear purpose each, that communicate through well-defined interfaces and can be understood and tested on their own. If you cannot say what a unit does, how to use it and what it depends on, its boundaries need work.
+- In an existing codebase, follow its patterns. Where its problems affect this work (a file grown too large, tangled responsibilities), include targeted improvements in the design. Do not propose unrelated refactoring.
+- YAGNI: remove features nobody asked for from every design.
 
-- **One question at a time** - Don't overwhelm with multiple questions
-- **Multiple choice preferred** - Easier to answer than open-ended when possible
-- **YAGNI ruthlessly** - Remove unnecessary features from all designs
-- **Explore alternatives** - Always propose 2-3 approaches before settling
-- **Incremental validation** - Present design, get approval before moving on
-- **Be flexible** - Go back and clarify when something doesn't make sense
+If the work grows mid-conversation, stop, say so, and step up a size.
+
+## After the design
+
+Once the user has approved the design, brainstorming is done. Invoke `mzyx-skills:spec` and pass forward the approved design, the constraints you surfaced, the calls you made yourself and any open questions. `/spec` writes and reviews the spec document and runs the approval gate.
+
+## Red flags
+
+| Thought | Reality |
+|---------|---------|
+| "This is too simple to need a design" | If it is all in the request, do it. If you are guessing, it is not simple. |
+| "I'll offer a menu of what they might want" | Options steer. Ask them to describe it first. |
+| "I'll fill in sensible defaults" | Good. Say them out loud. A default they never heard is one they could not reject. |
+| "I've answered their questions, so I'll write it up" | Lay out the approaches first, in a message of their own. |
+| "I should explain the process first" | Ask your question. The process shows itself. |
+| "They said 'sounds good' to the idea" | Approval covers what you showed them. A design you have not shown is not approved. |
+| "The spike works, I'll keep building on it" | Keeping it is a new request. Back through the gate. |
 
 ## Visual Companion
 

@@ -37,6 +37,14 @@ For each task:
 3. Run its Verify command and commit
 4. Tick its box in the task file, then mark it completed
 
+A box is ticked only when all of this is true, with evidence from this session and not from the diff looking right:
+- Every test the task names exists, ran in this task, and you read its output.
+- The Verify command was the last thing run for the task, and it passed.
+- Each Acceptance line was compared against real output.
+- Anything you did differently from the task is written under it as a one-line note with the reason.
+
+The task file is the record, not your memory. After a compaction, trust the ticked boxes and the commits behind them, and resume at the first unticked task.
+
 ### Step 3: Complete Development
 
 After all tasks complete and verified, run the project's test suite, then commit and either merge to the base branch, push and open a PR, or hand the branch back to the user — whichever matches the agreed workflow.

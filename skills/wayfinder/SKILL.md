@@ -59,7 +59,7 @@ Work ruled beyond the destination. Closed, never graduates.
 
 ### Tickets
 
-Each ticket is a child of the map. Its body is the question, sized to one agent session:
+Each ticket is a child of the map. Its body is the question, sized to one agent session of about 100K tokens:
 
 ```markdown
 ## Question
@@ -67,7 +67,7 @@ Each ticket is a child of the map. Its body is the question, sized to one agent 
 The decision or investigation this ticket resolves.
 ```
 
-Each ticket carries a `wayfinder:<type>` label. A session **claims** a ticket by assigning it to the driver *first*, before any work, so concurrent sessions skip it. That assignee is the claim: an open, unassigned ticket is unclaimed.
+Each ticket carries a `wayfinder:<type>` label. These are the only labels a map and its tickets carry, never a triage label for implementation work: they are decisions, not build tasks. A session **claims** a ticket by assigning it to the driver *first*, before any work, so concurrent sessions skip it. That assignee is the claim: an open, unassigned ticket is unclaimed.
 
 A ticket is **unblocked** when every ticket blocking it is closed. The **frontier** is the open, unblocked, unclaimed children: the edge of the known.
 
