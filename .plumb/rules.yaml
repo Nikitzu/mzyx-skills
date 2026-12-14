@@ -14,3 +14,4 @@ verifiers:
   skill-refs:
     cmd: [sh, -c, 'for ref in $(grep -rhoE "mzyx-skills:[a-z-]+" skills .claude/commands agents docs README.md | sort -u); do name=${ref#mzyx-skills:}; [ -d "skills/$name" ] || [ -f "agents/$name.md" ] || [ -f ".claude/commands/$name.md" ] || exit 1; done']
     kind: exit-code
+review: solo
