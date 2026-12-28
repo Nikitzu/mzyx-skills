@@ -14,6 +14,9 @@ one pipeline:
 
 0.15.0, 0.16.0 and 0.17.0 removed 19 skills that were not being used. `NOTICE` lists them.
 
+Development happens on [TanStack Source](https://source.tanstack.com/@Nikitzu/mzyx-skills).
+GitHub mirrors `main`, so installing the plugin from GitHub works as before.
+
 ## Why
 
 Both upstreams are excellent, but installing both side by side produces heavy
